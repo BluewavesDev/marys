@@ -1,0 +1,260 @@
+import type { LucideIcon } from "lucide-react";
+import {
+  Award,
+  Brain,
+  Building2,
+  GraduationCap,
+  Handshake,
+  LifeBuoy,
+  Lightbulb,
+  ShieldCheck,
+  TrendingUp,
+  UsersRound,
+} from "lucide-react";
+import type { Metadata } from "next";
+import Image from "next/image";
+
+const heroBackground =
+  'linear-gradient(rgba(44, 44, 44, 0.6), rgba(44, 44, 44, 0.8)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDF9CsQarW0ipgl8mvxennmP0n3efJL-YFHtDupLhu9R1TkGt3H42vrsVbBI9tURCPVPOWQFTwtKJzZuO7Kuiem7XFk7jo-g7ox3yi1x6EM3Leq0b_31AyvU25Hqk74j_UyrY5RiEBYRdsQ63kGJVTSRgbZwoz87n1IVEVbpVzakPzuzA8CnJ9qay2zkgCyDdEGWEIoBuyAu4v4Tz0iu75ZIJhrM8YBkQ1aDxidQAG0DOLiSkv0ObAGLU6PZiQyCUGySBEetXLQ12XO")';
+
+const coreValues: Array<{
+  title: string;
+  description: string;
+  Icon: LucideIcon;
+}> = [
+  {
+    title: "Intelligence",
+    description:
+      "We deploy smart, modern technology that adapts to your needs and anticipates threats.",
+    Icon: Brain,
+  },
+  {
+    title: "Reliability",
+    description:
+      "Our systems are engineered to withstand local conditions, especially power fluctuations.",
+    Icon: ShieldCheck,
+  },
+  {
+    title: "Innovation",
+    description:
+      "We constantly evaluate the latest global technologies for real Malawian application.",
+    Icon: Lightbulb,
+  },
+  {
+    title: "Integrity",
+    description:
+      "We operate with honesty and transparency, building trust with every client interaction.",
+    Icon: Handshake,
+  },
+  {
+    title: "Customer Focus",
+    description:
+      "Your peace of mind is our priority. We listen, advise, and support you at every step.",
+    Icon: UsersRound,
+  },
+  {
+    title: "Excellence",
+    description:
+      "From consultation to after-sales support, we strive for the highest quality in all we do.",
+    Icon: Award,
+  },
+];
+
+const commitments: Array<{
+  title: string;
+  description: string;
+  Icon: LucideIcon;
+}> = [
+  {
+    title: "Economic Contribution",
+    description:
+      "Creating jobs and supporting local suppliers to strengthen our nation’s economy.",
+    Icon: TrendingUp,
+  },
+  {
+    title: "Skills Development",
+    description:
+      "Training the next generation of Malawian technicians in cutting-edge security technology.",
+    Icon: GraduationCap,
+  },
+  {
+    title: "Community Safety",
+    description:
+      "Enhancing protection for homes, businesses, and public spaces for everyone’s peace of mind.",
+    Icon: LifeBuoy,
+  },
+  {
+    title: "Infrastructure Development",
+    description:
+      "Helping deliver modern, secure infrastructure that attracts investment and growth.",
+    Icon: Building2,
+  },
+];
+
+export const metadata: Metadata = {
+  title: "About Us - Khomarys Security Systems",
+};
+
+const AboutPage = () => {
+  return (
+    <main className="flex flex-col">
+      <section className="px-4 py-16 sm:py-24">
+        <div
+          className="mx-auto flex min-h-[420px] w-full max-w-6xl flex-col items-center justify-center gap-6 rounded-3xl px-6 py-12 text-center sm:min-h-[520px] sm:px-10 sm:py-16"
+          style={{ backgroundImage: heroBackground }}
+          aria-label="A photo of the Khomarys Security Systems team of technicians standing proudly in front of a modern building in Malawi."
+        >
+          <div className="flex max-w-3xl flex-col gap-4 text-white">
+            <h1 className="text-3xl font-black leading-tight tracking-tight sm:text-4xl md:text-5xl">
+              Intelligent Protection Built for Malawi’s Reality
+            </h1>
+            <p className="text-base font-medium text-white/80 sm:text-lg md:text-xl">
+              Local expertise meets global standards. Protecting What Matters,
+              Intelligently.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 py-16 sm:py-24">
+        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="flex flex-col gap-6">
+            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
+              Our Story
+            </h2>
+            <p className="text-base leading-relaxed text-[#2C2C2C] sm:text-lg">
+              Khomarys Security Systems is Malawi’s leading provider of
+              intelligent gate automation, access control, and intercom systems.
+              Established with a mission to deliver robust security solutions
+              tailored to our nation’s unique challenges, we blend international
+              quality standards with deep local expertise. Our systems are
+              engineered for resilience and reliability, ensuring dependable
+              protection despite frequent power interruptions.
+            </p>
+            <div className="rounded-2xl border-l-4 border-[#8bc34b] bg-[#e8f4d8] px-6 py-5">
+              <p className="text-lg font-bold tracking-tight text-[#2C2C2C]">
+                Our Mission
+              </p>
+              <p className="mt-2 text-base leading-relaxed text-[#2C2C2C] sm:text-lg">
+                To provide Malawian homes and businesses with intelligent,
+                reliable, and customized security solutions that offer complete
+                peace of mind, backed by exceptional local support and technical
+                expertise.
+              </p>
+            </div>
+          </div>
+          <div className="rounded-3xl bg-white p-1 shadow-xl">
+            <div
+              className="relative w-full overflow-hidden rounded-[26px]"
+              style={{ aspectRatio: "4 / 3" }}
+            >
+              <Image
+                alt="A technician carefully installing a high-tech security system on a gate."
+                className="object-cover"
+                fill
+                sizes="(min-width: 1024px) 40vw, (min-width: 640px) 80vw, 100vw"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUPO6xkMYNKS9uKWrMF35xTg-ShvGniCKY6eNN3NMviBu-kovyWgMwSWYutjtWi1s-FWjXcIGqXsxQ0iI0d9Er-7c4sCEesoQzgcigjydGjQl2icF3kZ0V09YE-Ff5EYNSFge1UTLuhZ7wmU_NM_N7-ALQuuj-FFmz5SHQjNUqsyOiW-qbHRH0k5f8oWRGqxLMqKD8eki7g7jN0uu-jZLnaj_NYuhRyMSCuRigwWkz4aL2_-C0gPPeW3UF6ghrDA2ZvlcAyOmvIA3e"
+                priority
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#2C2C2C] px-4 py-16 text-white sm:py-24">
+        <div className="mx-auto flex w-full max-w-4xl flex-col items-center text-center">
+          <h2 className="text-sm font-semibold uppercase tracking-[0.3em] text-[#8bc34b]">
+            Our Vision
+          </h2>
+          <p className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl md:text-5xl">
+            Security that never sleeps, even when the power does.
+          </p>
+          <p className="mt-6 text-base leading-relaxed text-white/80 sm:text-lg">
+            We envision a Malawi where every property is protected by smart,
+            resilient security solutions that are impervious to power outages.
+            Our commitment is to innovate continuously, ensuring our clients’
+            safety is a constant, not a variable dependent on the national grid.
+          </p>
+        </div>
+      </section>
+
+      <section className="px-4 py-16 sm:py-24">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-center text-center">
+          <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
+            Our Core Values
+          </h2>
+          <p className="mt-4 max-w-2xl text-base text-[#2C2C2C] sm:text-lg">
+            The principles that guide every installation, service call, and
+            client interaction.
+          </p>
+        </div>
+        <div className="mx-auto mt-12 grid w-full max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {coreValues.map(({ title, description, Icon }) => (
+            <div
+              key={title}
+              className="flex h-full flex-col rounded-2xl border border-[#8bc34b]/30 bg-white p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+            >
+              <Icon className="size-12 text-[#8bc34b]" aria-hidden />
+              <h3 className="mt-4 text-xl font-semibold text-[#2C2C2C]">
+                {title}
+              </h3>
+              <p className="mt-3 text-base leading-relaxed text-[#2C2C2C]/80">
+                {description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-[#e8f4d8] px-4 py-16 sm:py-24">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-center text-center">
+          <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
+            Our Commitment to Malawi
+          </h2>
+          <p className="mt-4 max-w-2xl text-base text-[#2C2C2C] sm:text-lg">
+            We are more than a security company; we are partners in building a
+            safer, more prosperous Malawi.
+          </p>
+        </div>
+        <div className="mx-auto mt-12 grid w-full max-w-6xl grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+          {commitments.map(({ title, description, Icon }) => (
+            <div key={title} className="flex flex-col items-center text-center">
+              <div className="flex size-16 items-center justify-center rounded-full bg-[#8bc34b] text-[#2C2C2C]">
+                <Icon className="size-8" aria-hidden />
+              </div>
+              <h3 className="mt-4 text-lg font-semibold text-[#2C2C2C]">
+                {title}
+              </h3>
+              <p className="mt-2 text-base leading-relaxed text-[#2C2C2C]/80">
+                {description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="px-4 py-16 sm:py-24">
+        <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-6 rounded-3xl bg-[#2C2C2C] px-6 py-10 text-center text-white shadow-2xl sm:px-12 sm:py-16">
+          <h2 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+            Ready to Secure Your Property?
+          </h2>
+          <p className="max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
+            Let our local experts design a system tailored to your specific
+            needs and budget. Experience the peace of mind that comes with
+            intelligent, reliable protection.
+          </p>
+          <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row">
+            <button className="flex h-12 items-center justify-center rounded-xl bg-[#8bc34b] px-6 text-base font-semibold text-[#2C2C2C] transition hover:opacity-90">
+              Get Free Assessment
+            </button>
+            <button className="flex h-12 items-center justify-center rounded-xl border border-white px-6 text-base font-semibold text-white transition hover:bg-white hover:text-[#2C2C2C]">
+              View Our Work
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+};
+
+export default AboutPage;

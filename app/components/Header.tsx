@@ -1,6 +1,7 @@
 "use client";
 
 import { Menu } from "lucide-react";
+import Link from "next/link";
 
 export default function Header() {
   return (
@@ -24,36 +25,36 @@ export default function Header() {
           </h2>
         </div>
         <nav className="hidden md:flex items-center gap-8">
-          <a
+          <Link
             className="text-gray-700 text-sm font-medium leading-normal hover:text-[#8bc34b] transition-colors"
-            href="#"
-          >
-            Residential
-          </a>
-          <a
-            className="text-gray-700 text-sm font-medium leading-normal hover:text-[#8bc34b] transition-colors"
-            href="#"
-          >
-            Commercial
-          </a>
-          <a
-            className="text-gray-700 text-sm font-medium leading-normal hover:text-[#8bc34b] transition-colors"
-            href="#"
+            href="/solutions"
           >
             Solutions
-          </a>
-          <a
+          </Link>
+          <Link
             className="text-gray-700 text-sm font-medium leading-normal hover:text-[#8bc34b] transition-colors"
-            href="#"
+            href="/projects"
+          >
+            Projects
+          </Link>
+          <Link
+            className="text-gray-700 text-sm font-medium leading-normal hover:text-[#8bc34b] transition-colors"
+            href="/process"
+          >
+            Our Process
+          </Link>
+          <Link
+            className="text-gray-700 text-sm font-medium leading-normal hover:text-[#8bc34b] transition-colors"
+            href="/about"
           >
             About Us
-          </a>
-          <a
+          </Link>
+          <Link
             className="text-gray-700 text-sm font-medium leading-normal hover:text-[#8bc34b] transition-colors"
-            href="#"
+            href="/contact"
           >
             Contact
-          </a>
+          </Link>
         </nav>
         <div className="flex items-center gap-2">
           <button className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#8bc34b] text-[#2C2C2C] text-sm font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90 transition-colors">

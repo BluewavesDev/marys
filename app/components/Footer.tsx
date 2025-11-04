@@ -1,6 +1,7 @@
 "use client";
 
 import { Mail, MapPin, Phone } from "lucide-react";
+import Link from "next/link";
 
 export default function Footer() {
   return (
@@ -26,6 +27,61 @@ export default function Footer() {
             <p className="mt-4 text-sm text-gray-400">
               Protecting What Matters, Intelligently.
             </p>
+            <div className="mt-6">
+              <h3 className="text-sm font-bold uppercase tracking-wider">
+                Quick Links
+              </h3>
+              <ul className="mt-3 space-y-2">
+                <li>
+                  <Link
+                    className="text-sm text-gray-400 hover:text-white"
+                    href="/"
+                  >
+                    Home
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    className="text-sm text-gray-400 hover:text-white"
+                    href="/solutions"
+                  >
+                    Solutions
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    className="text-sm text-gray-400 hover:text-white"
+                    href="/projects"
+                  >
+                    Projects
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    className="text-sm text-gray-400 hover:text-white"
+                    href="/process"
+                  >
+                    Our Process
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    className="text-sm text-gray-400 hover:text-white"
+                    href="/contact"
+                  >
+                    Contact Us
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    className="text-sm text-gray-400 hover:text-white"
+                    href="/about"
+                  >
+                    About Us
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
 
           <div>

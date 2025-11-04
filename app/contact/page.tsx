@@ -1,0 +1,529 @@
+import {
+  AlertTriangle,
+  ArrowRight,
+  BadgeCheck,
+  Building2,
+  CalendarCheck,
+  ChevronDown,
+  Clock,
+  Factory,
+  Globe2,
+  GraduationCap,
+  Handshake,
+  Home,
+  Landmark,
+  Mail,
+  MapPin,
+  Megaphone,
+  Phone,
+  PhoneCall,
+  ShieldCheck,
+  Timer,
+  UsersRound,
+  Zap,
+} from "lucide-react";
+import type { Metadata } from "next";
+
+const heroBackground =
+  'linear-gradient(rgba(44, 44, 44, 0.6), rgba(44, 44, 44, 0.8)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCpBBUKATE01tagBeh8O6BTL16IAOStXXvN1Ij_o5am_qgGGMPiw31LvQsV3tWkbe5gpmOPK-rMIKdBTjvC9G9JTFqFnvCX9cOQ14CHLxPu3xlWq8JPAMUrCBS-us7XDUk2BFHNmfUzyZsIVy4g4hHZwOYiNc_heXeM3ORdrlM8ZVa2i6Hg1006HPDgAyS2bY9yTwUK6ermIdE5YRP4z3NX9hbzinhBWCv5XUkOyIhc4gtVAa1cBCDA5JZktzoR6ichdxVFI3AsSALB")';
+
+const contactDetails = [
+  {
+    title: "Sales & Inquiries",
+    value: "+265 999 67 36 27",
+    Icon: Phone,
+    href: "tel:+265999673627",
+  },
+  {
+    title: "Email Us",
+    value: "info@khomarys.com",
+    Icon: Mail,
+    href: "mailto:info@khomarys.com",
+  },
+  {
+    title: "Business Hours",
+    value: "Mon-Fri: 8:00 AM - 5:00 PM",
+    supporting: ["Sat: 9:00 AM - 1:00 PM", "24/7 Emergency Support"],
+    Icon: Clock,
+  },
+  {
+    title: "Our Location",
+    value: "Lilongwe, Malawi",
+    Icon: MapPin,
+  },
+];
+
+const quickActions = [
+  {
+    label: "Schedule Installation",
+    Icon: CalendarCheck,
+    href: "#",
+  },
+  {
+    label: "Request Maintenance",
+    Icon: ShieldCheck,
+    href: "#",
+  },
+  {
+    label: "Emergency Support",
+    Icon: AlertTriangle,
+    href: "#",
+  },
+  {
+    label: "Partnership Inquiries",
+    Icon: Handshake,
+    href: "#",
+  },
+];
+
+const partnershipHighlights = [
+  {
+    title: "Preferential Pricing",
+    description:
+      "Access exclusive partner rates on our full range of products and services.",
+    Icon: BadgeCheck,
+  },
+  {
+    title: "Dedicated Technical Support",
+    description:
+      "Get direct access to our expert technicians for planning and troubleshooting.",
+    Icon: UsersRound,
+  },
+  {
+    title: "Joint Marketing Opportunities",
+    description:
+      "Collaborate on marketing efforts to expand our collective reach.",
+    Icon: Megaphone,
+  },
+  {
+    title: "Product Training",
+    description:
+      "We provide comprehensive training for your teams on our systems.",
+    Icon: GraduationCap,
+  },
+  {
+    title: "Priority Scheduling",
+    description:
+      "Our partners receive priority for installations and service calls.",
+    Icon: Timer,
+  },
+  {
+    title: "Power Resilience Solutions",
+    description:
+      "Offer your clients our Malawi-proof systems with robust battery backups.",
+    Icon: Zap,
+  },
+];
+
+const faqs = [
+  {
+    question: "How do your systems work during power cuts?",
+    answer:
+      "All our systems are designed for Malawian realities. They come standard with high-capacity battery backups that keep your gate, access control, and intercom systems running during power outages.",
+  },
+  {
+    question: "How long does a typical installation take?",
+    answer:
+      "A standard residential gate motor installation typically takes 4-6 hours. More complex projects may take longer, and we always provide a clear timeline after the initial site assessment.",
+  },
+  {
+    question: "What kind of warranty do you offer?",
+    answer:
+      "We offer a 12-month warranty on hardware and a 6-month warranty on workmanship, giving you confidence in both our products and our installation standards.",
+  },
+  {
+    question: "Can you service a system installed by another company?",
+    answer:
+      "Yes. Our experienced technicians can service and repair most major brands, even if we did not install them originally. Contact us for a maintenance quote.",
+  },
+  {
+    question: "What areas in Malawi do you cover?",
+    answer:
+      "We primarily serve Lilongwe, Blantyre, Mzuzu, and Zomba, and we can travel to other districts on request.",
+  },
+];
+
+const sectorsServed = [
+  { label: "Residential", Icon: Home },
+  { label: "Commercial", Icon: Building2 },
+  { label: "Industrial", Icon: Factory },
+  { label: "Institutional", Icon: GraduationCap },
+  { label: "Government", Icon: Landmark },
+  { label: "NGOs", Icon: Globe2 },
+];
+
+export const metadata: Metadata = {
+  title: "Contact Us - Khomarys Security Systems",
+};
+
+const ContactPage = () => {
+  return (
+    <main className="flex flex-col">
+      <section className="px-4 py-16 sm:py-24">
+        <div
+          className="mx-auto flex min-h-[480px] w-full max-w-6xl flex-col items-center justify-center gap-6 rounded-3xl px-6 py-12 text-center sm:px-10"
+          style={{ backgroundImage: heroBackground }}
+          aria-label="A modern, secure Malawian property with an automated gate."
+        >
+          <div className="flex max-w-3xl flex-col gap-4 text-white">
+            <h1 className="text-3xl font-black leading-tight tracking-tight sm:text-4xl md:text-5xl">
+              Let&apos;s Secure Your Property Together
+            </h1>
+            <p className="text-base font-medium text-white/85 sm:text-lg md:text-xl">
+              Get in touch for a free consultation and quote. Protecting what
+              matters, intelligently.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 pb-16 sm:pb-24">
+        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            <form className="space-y-6" noValidate>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <label className="flex flex-col">
+                  <span className="pb-2 text-base font-medium text-[#2C2C2C]">
+                    Full Name*
+                  </span>
+                  <input
+                    className="h-12 rounded-xl border border-gray-300 bg-white px-4 text-base text-[#2C2C2C] shadow-sm transition focus:border-[#8bc34b] focus:outline-none focus:ring-2 focus:ring-[#8bc34b]/40"
+                    placeholder="Enter your full name"
+                    name="fullName"
+                    type="text"
+                    autoComplete="name"
+                  />
+                </label>
+                <label className="flex flex-col">
+                  <span className="pb-2 text-base font-medium text-[#2C2C2C]">
+                    Phone Number*
+                  </span>
+                  <input
+                    className="h-12 rounded-xl border border-gray-300 bg-white px-4 text-base text-[#2C2C2C] shadow-sm transition focus:border-[#8bc34b] focus:outline-none focus:ring-2 focus:ring-[#8bc34b]/40"
+                    placeholder="e.g., 0999 123 456"
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                  />
+                </label>
+              </div>
+              <label className="flex flex-col">
+                <span className="pb-2 text-base font-medium text-[#2C2C2C]">
+                  Email Address*
+                </span>
+                <input
+                  className="h-12 rounded-xl border border-gray-300 bg-white px-4 text-base text-[#2C2C2C] shadow-sm transition focus:border-[#8bc34b] focus:outline-none focus:ring-2 focus:ring-[#8bc34b]/40"
+                  placeholder="your.email@example.com"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                />
+              </label>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <label className="flex flex-col">
+                  <span className="pb-2 text-base font-medium text-[#2C2C2C]">
+                    Property Location
+                  </span>
+                  <select
+                    className="h-12 rounded-xl border border-gray-300 bg-white px-4 text-base text-[#2C2C2C] shadow-sm transition focus:border-[#8bc34b] focus:outline-none focus:ring-2 focus:ring-[#8bc34b]/40"
+                    name="location"
+                  >
+                    <option value="Lilongwe">Lilongwe</option>
+                    <option value="Blantyre">Blantyre</option>
+                    <option value="Mzuzu">Mzuzu</option>
+                    <option value="Zomba">Zomba</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </label>
+                <label className="flex flex-col">
+                  <span className="pb-2 text-base font-medium text-[#2C2C2C]">
+                    Property Type
+                  </span>
+                  <select
+                    className="h-12 rounded-xl border border-gray-300 bg-white px-4 text-base text-[#2C2C2C] shadow-sm transition focus:border-[#8bc34b] focus:outline-none focus:ring-2 focus:ring-[#8bc34b]/40"
+                    name="propertyType"
+                  >
+                    <option value="Residential">Residential</option>
+                    <option value="Commercial">Commercial</option>
+                    <option value="Industrial">Industrial</option>
+                    <option value="Institutional">Institutional</option>
+                  </select>
+                </label>
+              </div>
+              <div>
+                <p className="pb-3 text-base font-medium text-[#2C2C2C]">
+                  Service Interested In
+                </p>
+                <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+                  {[
+                    "Gate Automation",
+                    "Access Control",
+                    "Intercom Systems",
+                    "Accessories",
+                    "Not Sure",
+                  ].map((label) => (
+                    <label
+                      key={label}
+                      className="flex items-center gap-2 text-sm text-[#2C2C2C]"
+                    >
+                      <input
+                        className="size-5 rounded border-gray-300 text-[#8bc34b] focus:ring-[#8bc34b]/40"
+                        type="checkbox"
+                        name="services"
+                        value={label}
+                      />
+                      <span>{label}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+              <label className="flex flex-col">
+                <span className="pb-2 text-base font-medium text-[#2C2C2C]">
+                  Message / Additional Details
+                </span>
+                <textarea
+                  className="h-32 rounded-xl border border-gray-300 bg-white p-4 text-base text-[#2C2C2C] shadow-sm transition focus:border-[#8bc34b] focus:outline-none focus:ring-2 focus:ring-[#8bc34b]/40"
+                  placeholder="Tell us more about your security needs..."
+                  name="message"
+                />
+              </label>
+              <div>
+                <p className="pb-3 text-base font-medium text-[#2C2C2C]">
+                  Preferred Contact Method
+                </p>
+                <div className="flex flex-col gap-4 md:flex-row">
+                  {[
+                    { label: "Call", value: "call" },
+                    { label: "WhatsApp", value: "whatsapp" },
+                    { label: "Email", value: "email" },
+                  ].map(({ label, value }) => (
+                    <label
+                      key={value}
+                      className="flex items-center gap-2 text-sm text-[#2C2C2C]"
+                    >
+                      <input
+                        className="size-5 border-gray-300 text-[#8bc34b] focus:ring-[#8bc34b]/40"
+                        type="radio"
+                        name="contactMethod"
+                        value={value}
+                      />
+                      <span>{label}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+              <div className="pt-4">
+                <button
+                  className="flex h-12 w-full items-center justify-center rounded-xl bg-[#8bc34b] px-8 text-base font-semibold text-[#2C2C2C] transition hover:opacity-90 md:w-auto"
+                  type="submit"
+                >
+                  Request Free Consultation
+                  <ArrowRight className="ml-2 size-5" aria-hidden />
+                </button>
+                <p className="mt-3 text-xs text-gray-500">
+                  We respect your privacy. Your information will not be shared.
+                </p>
+              </div>
+            </form>
+          </div>
+          <div className="space-y-8">
+            <div className="rounded-2xl border border-[#dce2d4] bg-white p-8 shadow-sm">
+              <h3 className="mb-6 text-2xl font-bold text-[#2C2C2C]">
+                Contact Information
+              </h3>
+              <div className="space-y-5">
+                {contactDetails.map(
+                  ({ title, value, supporting, Icon, href }) => (
+                    <div key={title} className="flex items-start gap-4">
+                      <Icon
+                        className="mt-1 size-5 text-[#8bc34b]"
+                        aria-hidden
+                      />
+                      <div className="text-sm text-[#2C2C2C]">
+                        <p className="font-semibold">{title}</p>
+                        {href ? (
+                          <a
+                            className="text-[#2C2C2C]/70 transition hover:text-[#8bc34b]"
+                            href={href}
+                          >
+                            {value}
+                          </a>
+                        ) : (
+                          <p className="text-[#2C2C2C]/70">{value}</p>
+                        )}
+                        {supporting?.map((line) => (
+                          <p key={line} className="text-[#2C2C2C]/70">
+                            {line}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  )
+                )}
+              </div>
+            </div>
+            <div className="rounded-2xl border border-[#dce2d4] bg-white p-8 shadow-sm">
+              <h3 className="mb-6 text-2xl font-bold text-[#2C2C2C]">
+                Quick Links
+              </h3>
+              <div className="space-y-3">
+                {quickActions.map(({ label, Icon, href }) => (
+                  <a
+                    key={label}
+                    className="group flex items-center gap-3 text-sm font-medium text-[#2C2C2C]/80 transition hover:text-[#8bc34b]"
+                    href={href}
+                  >
+                    <Icon
+                      className="size-5 text-[#8bc34b] transition group-hover:translate-x-0.5"
+                      aria-hidden
+                    />
+                    {label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white px-4 py-16 sm:py-24">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-12">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
+              Partner With Us
+            </h2>
+            <p className="mt-4 text-lg text-[#2C2C2C]/70">
+              We welcome partnerships with property developers, architects,
+              security providers, and contractors to deliver exceptional value
+              across Malawi.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {partnershipHighlights.map(({ title, description, Icon }) => (
+              <div key={title} className="flex items-start gap-4">
+                <div className="flex size-12 items-center justify-center rounded-xl bg-[#8bc34b]/20 text-[#8bc34b]">
+                  <Icon className="size-6" aria-hidden />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="text-lg font-semibold text-[#2C2C2C]">
+                    {title}
+                  </h3>
+                  <p className="text-sm text-[#2C2C2C]/70">{description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="text-center">
+            <button className="mx-auto flex h-12 items-center justify-center rounded-xl bg-[#8bc34b] px-6 text-base font-semibold text-[#2C2C2C] transition hover:opacity-90">
+              Explore Partnership Opportunities
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 py-16 sm:py-24">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-12">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
+              Frequently Asked Questions
+            </h2>
+            <p className="mt-4 text-lg text-[#2C2C2C]/70">
+              Have a question? We&apos;ve got answers. If you cannot find what
+              you are looking for, contact us directly.
+            </p>
+          </div>
+          <div className="mx-auto w-full max-w-3xl space-y-4">
+            {faqs.map(({ question, answer }) => (
+              <details
+                key={question}
+                className="group rounded-2xl border border-[#dce2d4] bg-white p-6 shadow-sm"
+              >
+                <summary className="flex cursor-pointer items-center justify-between gap-4 text-base font-semibold text-[#2C2C2C]">
+                  {question}
+                  <ChevronDown
+                    className="size-5 text-[#8bc34b] transition group-open:rotate-180"
+                    aria-hidden
+                  />
+                </summary>
+                <p className="mt-4 text-sm text-[#2C2C2C]/70">{answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 pb-16 sm:pb-24">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-12">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
+              Our Service Coverage
+            </h2>
+            <p className="mt-4 text-lg text-[#2C2C2C]/70">
+              We proudly serve the major cities of Malawi and offer extended
+              coverage nationwide.
+            </p>
+          </div>
+          <div className="h-96 overflow-hidden rounded-2xl border border-[#dce2d4] shadow-lg">
+            <iframe
+              title="Malawi Service Coverage Map"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3947479.916892305!2d32.1643350198031!3d-13.26720194895088!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1921f42296060c57%3A0x1d2117502c3ae981!2sMalawi!5e0!3m2!1sen!2sus!4v1695000000000"
+              loading="lazy"
+              className="h-full w-full border-0"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#8bc34b]/15 px-4 py-12">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-8 text-center">
+          <h3 className="text-2xl font-bold text-[#2C2C2C]">
+            Join 500+ satisfied clients who trust Khomarys with their security
+          </h3>
+          <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6 opacity-70">
+            {sectorsServed.map(({ label, Icon }) => (
+              <div
+                key={label}
+                className="flex flex-col items-center gap-2 text-[#2C2C2C]"
+              >
+                <Icon className="size-10" aria-hidden />
+                <span className="text-sm font-medium">{label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#8bc34b] px-4 py-16">
+        <div className="mx-auto flex w-full max-w-4xl flex-col items-center gap-6 text-center text-[#2C2C2C]">
+          <h2 className="text-3xl font-extrabold sm:text-4xl">
+            Ready to Upgrade Your Security?
+          </h2>
+          <p className="text-lg text-[#2C2C2C]/80">
+            Secure your peace of mind today. Our team is ready to provide a
+            tailored solution for your property.
+          </p>
+          <div className="flex w-full flex-col items-center justify-center gap-4 md:flex-row">
+            <a
+              className="flex h-14 w-full items-center justify-center rounded-xl bg-[#2C2C2C] px-8 text-lg font-semibold text-white transition hover:bg-black md:w-auto"
+              href="tel:+265999673627"
+            >
+              <PhoneCall className="mr-2 size-6" aria-hidden />
+              Call Now: +265 999 67 36 27
+            </a>
+            <a
+              className="flex h-14 w-full items-center justify-center rounded-xl border-2 border-[#2C2C2C] px-8 text-lg font-semibold text-[#2C2C2C] transition hover:bg-[#2C2C2C] hover:text-white md:w-auto"
+              href="#"
+            >
+              <CalendarCheck className="mr-2 size-6" aria-hidden />
+              Schedule Online
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+};
+
+export default ContactPage;
