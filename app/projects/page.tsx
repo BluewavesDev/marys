@@ -151,17 +151,17 @@ export const metadata: Metadata = {
 const ProjectsPage = () => {
   return (
     <main className="flex flex-col">
-      <section className="px-4 py-16 sm:py-24">
+      <section className="px-4 py-12 sm:py-16 lg:py-24">
         <div
-          className="mx-auto flex min-h-[480px] w-full max-w-6xl flex-col items-center justify-center gap-6 rounded-3xl px-6 py-12 text-center sm:min-h-[560px] sm:px-10"
+          className="mx-auto flex min-h-[400px] w-full max-w-6xl flex-col items-center justify-center gap-5 sm:gap-6 rounded-3xl px-5 py-10 text-center sm:min-h-[480px] sm:px-8 sm:py-12 lg:min-h-[560px] lg:px-10"
           style={{ backgroundImage: heroBackground }}
           aria-label="A modern, secure automated gate at the entrance of an executive residence in Malawi."
         >
-          <div className="flex max-w-3xl flex-col gap-4 text-white">
-            <h1 className="text-3xl font-black leading-tight tracking-tight sm:text-4xl md:text-5xl">
+          <div className="flex max-w-3xl flex-col gap-3 sm:gap-4 text-white">
+            <h1 className="text-2xl font-black leading-tight tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
               Trusted by Hundreds Across Malawi
             </h1>
-            <p className="text-base font-medium text-white/85 sm:text-lg md:text-xl">
+            <p className="text-sm font-medium text-white/85 sm:text-base md:text-lg lg:text-xl">
               See how we&apos;ve protected homes, businesses, and institutions
               nationwide.
             </p>
@@ -169,7 +169,7 @@ const ProjectsPage = () => {
         </div>
       </section>
 
-      <section className="px-4 py-16 sm:py-24">
+      <section className="px-4 py-12 sm:py-16 lg:py-24">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-12">
           <div className="text-center">
             <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">

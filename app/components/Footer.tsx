@@ -2,14 +2,33 @@
 
 import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function Footer() {
+  const pathname = usePathname();
+
+  const quickLinks = [
+    { href: "/", label: "Home" },
+    { href: "/solutions", label: "Solutions" },
+    { href: "/projects", label: "Projects" },
+    { href: "/process", label: "Our Process" },
+    { href: "/about", label: "About Us" },
+    { href: "/contact", label: "Contact Us" },
+  ];
+
+  const isActive = (href: string) => {
+    if (href === "/") {
+      return pathname === "/";
+    }
+    return pathname.startsWith(href);
+  };
+
   return (
     <footer className="bg-[#2C2C2C] text-white">
       <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
-            <div className="flex items-center gap-3">
+            <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
               <div className="size-6 text-[#8bc34b]">
                 <svg
                   fill="none"
@@ -23,7 +42,7 @@ export default function Footer() {
                 </svg>
               </div>
               <h2 className="text-xl font-bold">Khomarys</h2>
-            </div>
+            </Link>
             <p className="mt-4 text-sm text-gray-400">
               Protecting What Matters, Intelligently.
             </p>
@@ -32,54 +51,20 @@ export default function Footer() {
                 Quick Links
               </h3>
               <ul className="mt-3 space-y-2">
-                <li>
-                  <Link
-                    className="text-sm text-gray-400 hover:text-white"
-                    href="/"
-                  >
-                    Home
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    className="text-sm text-gray-400 hover:text-white"
-                    href="/solutions"
-                  >
-                    Solutions
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    className="text-sm text-gray-400 hover:text-white"
-                    href="/projects"
-                  >
-                    Projects
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    className="text-sm text-gray-400 hover:text-white"
-                    href="/process"
-                  >
-                    Our Process
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    className="text-sm text-gray-400 hover:text-white"
-                    href="/contact"
-                  >
-                    Contact Us
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    className="text-sm text-gray-400 hover:text-white"
-                    href="/about"
-                  >
-                    About Us
-                  </Link>
-                </li>
+                {quickLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      className={`text-sm transition-colors ${
+                        isActive(link.href)
+                          ? "text-[#8bc34b] font-semibold"
+                          : "text-gray-400 hover:text-white"
+                      }`}
+                      href={link.href}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>

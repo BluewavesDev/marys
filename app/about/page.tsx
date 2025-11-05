@@ -98,17 +98,17 @@ export const metadata: Metadata = {
 const AboutPage = () => {
   return (
     <main className="flex flex-col">
-      <section className="px-4 py-16 sm:py-24">
+      <section className="px-4 py-12 sm:py-16 lg:py-24">
         <div
-          className="mx-auto flex min-h-[420px] w-full max-w-6xl flex-col items-center justify-center gap-6 rounded-3xl px-6 py-12 text-center sm:min-h-[520px] sm:px-10 sm:py-16"
+          className="mx-auto flex min-h-[380px] w-full max-w-6xl flex-col items-center justify-center gap-5 sm:gap-6 rounded-3xl px-5 py-10 text-center sm:min-h-[420px] sm:px-8 sm:py-12 lg:min-h-[520px] lg:px-10 lg:py-16"
           style={{ backgroundImage: heroBackground }}
           aria-label="A photo of the Khomarys Security Systems team of technicians standing proudly in front of a modern building in Malawi."
         >
-          <div className="flex max-w-3xl flex-col gap-4 text-white">
-            <h1 className="text-3xl font-black leading-tight tracking-tight sm:text-4xl md:text-5xl">
+          <div className="flex max-w-3xl flex-col gap-3 sm:gap-4 text-white">
+            <h1 className="text-2xl font-black leading-tight tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
               Intelligent Protection Built for Malawi’s Reality
             </h1>
-            <p className="text-base font-medium text-white/80 sm:text-lg md:text-xl">
+            <p className="text-sm font-medium text-white/80 sm:text-base md:text-lg lg:text-xl">
               Local expertise meets global standards. Protecting What Matters,
               Intelligently.
             </p>
@@ -116,7 +116,7 @@ const AboutPage = () => {
         </div>
       </section>
 
-      <section className="px-4 py-16 sm:py-24">
+      <section className="px-4 py-12 sm:py-16 lg:py-24">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="flex flex-col gap-6">
             <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
