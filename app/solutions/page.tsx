@@ -1,3 +1,5 @@
+"use client";
+
 import {
   AlertTriangle,
   BatteryCharging,
@@ -20,6 +22,11 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const heroBackground =
   'linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.55)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDAvJf8cmJYz7kfWGy5gQvdU2W4RlwvGHHU7aCoU4Wz2T0ViKgU8jHB2R60Xt1_ZdK-v-jlToogUKLJVLDbi-DWNpIc6SxK7DDzFlgxZOBRYW2GMCg7lk_28nidm7xqwtdAFlLkrl-M1UT_R8QyQTo0FL1K1MkOkFnuWSyKSGym4eKUAfyoWS4MmOeSseKDgjJUUt9JdHsFdF_RdZxeixMtSwcPNdZO5UMw0SaC6bdAinjsUMo9fvyVmAjfBVOSfauWXdTACqOLF0f3")';
@@ -134,13 +141,166 @@ const accessoryItems = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: "Security Solutions - Khomarys Security Systems",
-};
-
 const SolutionsPage = () => {
+  const mainRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Hero animations
+      gsap.from(".hero-title", {
+        opacity: 0,
+        y: 50,
+        duration: 1,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+
+      gsap.from(".hero-subtitle", {
+        opacity: 0,
+        y: 30,
+        duration: 1,
+        delay: 0.2,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+
+      gsap.from(".hero-button", {
+        opacity: 0,
+        scale: 0.9,
+        duration: 0.6,
+        delay: 0.4,
+        ease: "back.out(1.7)",
+        clearProps: "all",
+      });
+
+      // Solution category cards
+      const categoryCards = gsap.utils.toArray(".category-card");
+      categoryCards.forEach((card, index) => {
+        gsap.from(card as Element, {
+          scrollTrigger: {
+            trigger: card as Element,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+          opacity: 0,
+          y: 50,
+          delay: index * 0.15,
+          duration: 0.8,
+          ease: "power3.out",
+          clearProps: "all",
+        });
+      });
+
+      // Gate automation section
+      gsap.from(".gate-content", {
+        scrollTrigger: {
+          trigger: ".gate-content",
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+        opacity: 0,
+        x: -50,
+        duration: 0.8,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+
+      gsap.from(".gate-image", {
+        scrollTrigger: {
+          trigger: ".gate-image",
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+        opacity: 0,
+        x: 50,
+        duration: 0.8,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+
+      // Access control items
+      const accessItems = gsap.utils.toArray(".access-item");
+      accessItems.forEach((item, index) => {
+        gsap.from(item as Element, {
+          scrollTrigger: {
+            trigger: item as Element,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+          opacity: 0,
+          y: 40,
+          delay: index * 0.2,
+          duration: 0.8,
+          ease: "power3.out",
+          clearProps: "all",
+        });
+      });
+
+      // Intercom section
+      gsap.from(".intercom-image", {
+        scrollTrigger: {
+          trigger: ".intercom-image",
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+        opacity: 0,
+        x: -50,
+        duration: 0.8,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+
+      gsap.from(".intercom-content", {
+        scrollTrigger: {
+          trigger: ".intercom-content",
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+        opacity: 0,
+        x: 50,
+        duration: 0.8,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+
+      // Accessory items
+      const accessoryItems = gsap.utils.toArray(".accessory-item");
+      accessoryItems.forEach((item, index) => {
+        gsap.from(item as Element, {
+          scrollTrigger: {
+            trigger: item as Element,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+          opacity: 0,
+          scale: 0.95,
+          delay: index * 0.1,
+          duration: 0.6,
+          ease: "back.out(1.7)",
+          clearProps: "all",
+        });
+      });
+
+      // CTA section
+      gsap.from(".cta-section", {
+        scrollTrigger: {
+          trigger: ".cta-section",
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+        opacity: 0,
+        y: 30,
+        duration: 0.8,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+    }, mainRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <main className="flex flex-col">
+    <main ref={mainRef} className="flex flex-col">
       <section className="px-4 py-12 sm:py-16 lg:py-24">
         <div
           className="mx-auto flex min-h-[380px] w-full max-w-6xl flex-col justify-end gap-6 sm:gap-8 rounded-3xl px-5 pb-10 text-white sm:min-h-[420px] sm:px-8 sm:pb-12 lg:min-h-[520px] lg:px-10"
@@ -148,15 +308,15 @@ const SolutionsPage = () => {
           aria-label="An elegant automated gate at a modern Malawian property at dusk."
         >
           <div className="max-w-3xl space-y-3 sm:space-y-4">
-            <h1 className="text-2xl font-black leading-tight tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
+            <h1 className="hero-title text-2xl font-black leading-tight tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
               Comprehensive Security Solutions for Every Need
             </h1>
-            <p className="text-sm font-medium text-white/80 sm:text-base md:text-lg lg:text-xl">
+            <p className="hero-subtitle text-sm font-medium text-white/80 sm:text-base md:text-lg lg:text-xl">
               From residential homes to industrial facilities, we protect what
               matters most with resilient, intelligent technology.
             </p>
           </div>
-          <button className="flex w-full max-w-xs items-center justify-center rounded-xl bg-[#8bc34b] px-5 py-2.5 text-xs font-semibold text-[#2C2C2C] transition hover:opacity-90 sm:px-6 sm:py-3 sm:text-sm md:text-base">
+          <button className="hero-button flex w-full max-w-xs items-center justify-center rounded-xl bg-[#8bc34b] px-5 py-2.5 text-xs font-semibold text-[#2C2C2C] transition hover:opacity-90 sm:px-6 sm:py-3 sm:text-sm md:text-base">
             Explore Our Solutions
           </button>
         </div>
@@ -176,7 +336,7 @@ const SolutionsPage = () => {
           {solutionCategories.map(({ title, description, Icon }) => (
             <div
               key={title}
-              className="flex h-full flex-col items-center rounded-2xl border border-[#dce2d4] bg-white p-6 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+              className="category-card flex h-full flex-col items-center rounded-2xl border border-[#dce2d4] bg-white p-6 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
               <div className="flex size-16 items-center justify-center rounded-full bg-[#8bc34b]/20 text-[#8bc34b]">
                 <Icon className="size-8" aria-hidden />
@@ -206,7 +366,7 @@ const SolutionsPage = () => {
           </p>
         </div>
         <div className="mx-auto mt-12 grid w-full max-w-6xl grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
-          <div className="flex flex-col gap-10">
+          <div className="gate-content flex flex-col gap-10">
             <div>
               <h3 className="text-2xl font-semibold text-[#2C2C2C]">
                 Sliding Gate Motors
@@ -258,7 +418,7 @@ const SolutionsPage = () => {
               </ul>
             </div>
           </div>
-          <div className="rounded-3xl bg-white p-1 shadow-xl">
+          <div className="gate-image rounded-3xl bg-white p-1 shadow-xl">
             <div
               className="relative w-full overflow-hidden rounded-[26px]"
               style={{ aspectRatio: "4 / 3" }}
@@ -290,7 +450,7 @@ const SolutionsPage = () => {
             {accessControlItems.map(({ title, description, src, alt }) => (
               <div
                 key={title}
-                className="flex flex-col items-center text-center"
+                className="access-item flex flex-col items-center text-center"
               >
                 <div className="relative h-48 w-full overflow-hidden rounded-2xl">
                   <Image
@@ -324,7 +484,7 @@ const SolutionsPage = () => {
           </p>
         </div>
         <div className="mx-auto mt-12 grid w-full max-w-6xl grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
-          <div className="rounded-3xl bg-white p-1 shadow-xl">
+          <div className="intercom-image rounded-3xl bg-white p-1 shadow-xl">
             <div
               className="relative w-full overflow-hidden rounded-[26px]"
               style={{ aspectRatio: "4 / 3" }}
@@ -338,7 +498,7 @@ const SolutionsPage = () => {
               />
             </div>
           </div>
-          <div className="flex flex-col gap-8">
+          <div className="intercom-content flex flex-col gap-8">
             <div>
               <h3 className="text-2xl font-semibold text-[#2C2C2C]">
                 Audio Intercom Units
@@ -393,7 +553,7 @@ const SolutionsPage = () => {
           {accessoryItems.map(({ title, description, Icon }) => (
             <div
               key={title}
-              className="flex h-full flex-col rounded-2xl border border-[#dce2d4] bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+              className="accessory-item flex h-full flex-col rounded-2xl border border-[#dce2d4] bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
               <Icon className="size-10 text-[#8bc34b]" aria-hidden />
               <h3 className="mt-4 text-xl font-semibold text-[#2C2C2C]">
@@ -408,7 +568,7 @@ const SolutionsPage = () => {
       </section>
 
       <section className="px-4 pb-20">
-        <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-6 rounded-3xl bg-white px-6 py-10 text-center shadow-2xl sm:px-12 sm:py-16">
+        <div className="cta-section mx-auto flex w-full max-w-5xl flex-col items-center gap-6 rounded-3xl bg-white px-6 py-10 text-center shadow-2xl sm:px-12 sm:py-16">
           <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
             Not Sure Which Solution You Need?
           </h2>

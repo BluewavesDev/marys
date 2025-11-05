@@ -1,3 +1,5 @@
+"use client";
+
 import {
   ArrowRight,
   ArrowUpRight,
@@ -12,6 +14,11 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const heroBackground =
   'linear-gradient(rgba(25, 30, 20, 0.4), rgba(25, 30, 20, 0.7)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAuumO6dNOTxLj0_FC6Qx9fpAuiRMkcz8tBy5LK6w09nbEaumjjkX1L3FdOnPJUR_FrQZVLe3-UfWT_MiPmK8VinzRXosnNLQzpm4L_DysF7p2jLYBDRJ2Ow_XoNcox697kcOdHVKkC4mKRljxkgLzDazPJaJvgriYYM7MEYmZwmSDISPfQo7M6ofy_VugXQUPQnb3U35m29U2EhgANpGDMxQ5E5zYdtevDxR_BN-_FKxAEuV0Aqgyy5-WU9PZmLSVucAeka3VDXDwI")';
@@ -144,13 +151,121 @@ const stats = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: "Projects - Khomarys Security Systems",
-};
-
 const ProjectsPage = () => {
+  const mainRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Hero animations
+      gsap.from(".hero-title", {
+        opacity: 0,
+        y: 50,
+        duration: 1,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+
+      gsap.from(".hero-subtitle", {
+        opacity: 0,
+        y: 30,
+        duration: 1,
+        delay: 0.2,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+
+      // Portfolio category buttons
+      const categoryButtons = gsap.utils.toArray(".category-button");
+      categoryButtons.forEach((button, index) => {
+        gsap.from(button as Element, {
+          scrollTrigger: {
+            trigger: button as Element,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+          opacity: 0,
+          scale: 0.9,
+          delay: index * 0.1,
+          duration: 0.5,
+          ease: "back.out(1.7)",
+          clearProps: "all",
+        });
+      });
+
+      // Portfolio items
+      const portfolioCards = gsap.utils.toArray(".portfolio-card");
+      portfolioCards.forEach((card, index) => {
+        gsap.from(card as Element, {
+          scrollTrigger: {
+            trigger: card as Element,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+          opacity: 0,
+          y: 50,
+          delay: index * 0.15,
+          duration: 0.8,
+          ease: "power3.out",
+          clearProps: "all",
+        });
+      });
+
+      // Testimonial cards
+      const testimonialCards = gsap.utils.toArray(".testimonial-card");
+      testimonialCards.forEach((card, index) => {
+        gsap.from(card as Element, {
+          scrollTrigger: {
+            trigger: card as Element,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+          opacity: 0,
+          scale: 0.95,
+          delay: index * 0.2,
+          duration: 0.8,
+          ease: "back.out(1.7)",
+          clearProps: "all",
+        });
+      });
+
+      // Stats section
+      const statItems = gsap.utils.toArray(".stat-item");
+      statItems.forEach((stat, index) => {
+        gsap.from(stat as Element, {
+          scrollTrigger: {
+            trigger: stat as Element,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+          opacity: 0,
+          y: 30,
+          delay: index * 0.1,
+          duration: 0.6,
+          ease: "power3.out",
+          clearProps: "all",
+        });
+      });
+
+      // CTA section
+      gsap.from(".cta-section", {
+        scrollTrigger: {
+          trigger: ".cta-section",
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+        opacity: 0,
+        y: 30,
+        duration: 0.8,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+    }, mainRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <main className="flex flex-col">
+    <main ref={mainRef} className="flex flex-col">
       <section className="px-4 py-12 sm:py-16 lg:py-24">
         <div
           className="mx-auto flex min-h-[400px] w-full max-w-6xl flex-col items-center justify-center gap-5 sm:gap-6 rounded-3xl px-5 py-10 text-center sm:min-h-[480px] sm:px-8 sm:py-12 lg:min-h-[560px] lg:px-10"
@@ -158,10 +273,10 @@ const ProjectsPage = () => {
           aria-label="A modern, secure automated gate at the entrance of an executive residence in Malawi."
         >
           <div className="flex max-w-3xl flex-col gap-3 sm:gap-4 text-white">
-            <h1 className="text-2xl font-black leading-tight tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
+            <h1 className="hero-title text-2xl font-black leading-tight tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
               Trusted by Hundreds Across Malawi
             </h1>
-            <p className="text-sm font-medium text-white/85 sm:text-base md:text-lg lg:text-xl">
+            <p className="hero-subtitle text-sm font-medium text-white/85 sm:text-base md:text-lg lg:text-xl">
               See how we&apos;ve protected homes, businesses, and institutions
               nationwide.
             </p>
@@ -183,7 +298,7 @@ const ProjectsPage = () => {
             {portfolioCategories.map(({ label, isActive }) => (
               <button
                 key={label}
-                className={`flex h-10 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition ${
+                className={`category-button flex h-10 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition ${
                   isActive
                     ? "bg-[#8bc34b] text-[#2C2C2C] shadow"
                     : "border border-[#8bc34b]/40 bg-white text-[#2C2C2C] hover:bg-[#8bc34b]/15"
@@ -200,7 +315,7 @@ const ProjectsPage = () => {
               ({ category, title, location, description, image, imageAlt }) => (
                 <div
                   key={title}
-                  className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#dce2d4] bg-white shadow-sm transition hover:shadow-lg"
+                  className="portfolio-card flex h-full flex-col overflow-hidden rounded-2xl border border-[#dce2d4] bg-white shadow-sm transition hover:shadow-lg"
                 >
                   <div
                     className="relative w-full"
@@ -259,7 +374,7 @@ const ProjectsPage = () => {
               return (
                 <div
                   key={name}
-                  className="flex h-full flex-col rounded-2xl bg-white p-8 shadow-lg"
+                  className="testimonial-card flex h-full flex-col rounded-2xl bg-white p-8 shadow-lg"
                 >
                   <div className="flex text-[#8bc34b]">
                     {Array.from({ length: fullStars }).map((_, index) => (
@@ -307,7 +422,7 @@ const ProjectsPage = () => {
           </h2>
           <div className="grid grid-cols-2 gap-8 text-center text-white md:grid-cols-3 lg:grid-cols-5">
             {stats.map(({ value, label, Icon }) => (
-              <div key={label} className="flex flex-col items-center gap-2">
+              <div key={label} className="stat-item flex flex-col items-center gap-2">
                 <Icon className="size-10 text-[#8bc34b]" aria-hidden />
                 <p className="text-4xl font-black">{value}</p>
                 <p className="text-sm text-white/70">{label}</p>
@@ -318,7 +433,7 @@ const ProjectsPage = () => {
       </section>
 
       <section className="px-4 py-16 sm:py-24">
-        <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-6 text-center">
+        <div className="cta-section mx-auto flex w-full max-w-2xl flex-col items-center gap-6 text-center">
           <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
             See Your Property&apos;s Potential
           </h2>

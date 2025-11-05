@@ -12,10 +12,108 @@ import {
   Store,
   Video,
 } from "lucide-react";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function HomePage() {
+  const heroRef = useRef(null);
+  const featuresRef = useRef(null);
+  const statsRef = useRef(null);
+  const solutionsRef = useRef(null);
+
+  useEffect(() => {
+    // Hero animation
+    const ctx = gsap.context(() => {
+      gsap.from(".hero-title", {
+        opacity: 0,
+        y: 50,
+        duration: 1,
+        ease: "power3.out",
+      });
+
+      gsap.from(".hero-subtitle", {
+        opacity: 0,
+        y: 30,
+        duration: 1,
+        delay: 0.2,
+        ease: "power3.out",
+      });
+
+      gsap.from(".hero-buttons", {
+        opacity: 0,
+        y: 30,
+        duration: 1,
+        delay: 0.4,
+        ease: "power3.out",
+      });
+
+      // Feature cards animation
+      gsap.from(".feature-card", {
+        scrollTrigger: {
+          trigger: ".feature-card",
+          start: "top 80%",
+        },
+        opacity: 0,
+        y: 50,
+        stagger: 0.1,
+        duration: 0.8,
+        ease: "power3.out",
+      });
+
+      // Stats counter animation
+      const stats = document.querySelectorAll(".stat-number");
+      stats.forEach((stat) => {
+        const target = stat.textContent;
+        gsap.from(stat, {
+          scrollTrigger: {
+            trigger: stat,
+            start: "top 80%",
+          },
+          textContent: 0,
+          duration: 2,
+          ease: "power1.inOut",
+          snap: { textContent: 1 },
+          onUpdate: function () {
+            stat.textContent = Math.ceil(this.targets()[0].textContent) + (target?.includes('+') ? '+' : '');
+          },
+        });
+      });
+
+      // Solution cards
+      gsap.from(".solution-card", {
+        scrollTrigger: {
+          trigger: ".solution-card",
+          start: "top 80%",
+        },
+        opacity: 0,
+        y: 50,
+        stagger: 0.15,
+        duration: 0.8,
+        ease: "power3.out",
+      });
+
+      // Why choose us section
+      gsap.from(".why-choose-item", {
+        scrollTrigger: {
+          trigger: ".why-choose-item",
+          start: "top 80%",
+        },
+        opacity: 0,
+        x: -30,
+        stagger: 0.1,
+        duration: 0.8,
+        ease: "power3.out",
+      });
+    }, heroRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <main>
+    <main ref={heroRef}>
       {/* HeroSection */}
       <section className="w-full">
         <div className="relative">
@@ -27,16 +125,16 @@ export default function HomePage() {
             }}
           >
             <div className="flex flex-col gap-3 sm:gap-4 max-w-2xl sm:max-w-3xl lg:max-w-4xl w-full">
-              <h1 className="text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black leading-tight tracking-tighter">
+              <h1 className="hero-title text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black leading-tight tracking-tighter">
                 Smart Security Systems For The Modern World
               </h1>
-              <h2 className="text-gray-200 text-sm sm:text-base md:text-lg font-normal leading-relaxed">
+              <h2 className="hero-subtitle text-gray-200 text-sm sm:text-base md:text-lg font-normal leading-relaxed">
                 Security that never sleeps, even when the power does. Protecting
                 Malawian homes and businesses with intelligent gate automation,
                 access control, and intercom systems designed for our reality.
               </h2>
             </div>
-            <div className="flex w-full max-w-xl flex-col gap-3 sm:flex-row sm:justify-center">
+            <div className="hero-buttons flex w-full max-w-xl flex-col gap-3 sm:flex-row sm:justify-center">
               <button className="inline-flex w-full sm:w-auto min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-11 sm:h-12 px-4 sm:px-5 bg-[#8bc34b] text-[#2C2C2C] text-sm sm:text-base font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90 transition-colors">
                 <span className="truncate">Get Free Quote</span>
               </button>
@@ -52,7 +150,7 @@ export default function HomePage() {
       <section className="py-8 sm:py-12 lg:py-16 xl:py-20 bg-[#f7f8f6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
-            <div className="flex flex-1 gap-3 rounded-xl border border-gray-200 bg-white p-4 sm:p-5 flex-col shadow-sm">
+            <div className="feature-card flex flex-1 gap-3 rounded-xl border border-gray-200 bg-white p-4 sm:p-5 flex-col shadow-sm">
               <Home className="text-[#8bc34b] w-7 h-7 sm:w-8 sm:h-8" />
               <div className="flex flex-col gap-1">
                 <h2 className="text-[#2C2C2C] text-sm sm:text-base font-bold leading-tight">
@@ -64,7 +162,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="flex flex-1 gap-3 rounded-xl border-2 border-[#8bc34b] bg-[#8bc34b]/10 p-4 sm:p-5 flex-col shadow-lg ring-4 ring-[#8bc34b]/20">
+            <div className="feature-card flex flex-1 gap-3 rounded-xl border-2 border-[#8bc34b] bg-[#8bc34b]/10 p-4 sm:p-5 flex-col shadow-lg ring-4 ring-[#8bc34b]/20">
               <DoorOpen className="text-[#8bc34b] w-7 h-7 sm:w-8 sm:h-8" />
               <div className="flex flex-col gap-1">
                 <h2 className="text-[#2C2C2C] text-sm sm:text-base font-bold leading-tight">
@@ -76,7 +174,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="flex flex-1 gap-3 rounded-xl border border-gray-200 bg-white p-4 sm:p-5 flex-col shadow-sm">
+            <div className="feature-card flex flex-1 gap-3 rounded-xl border border-gray-200 bg-white p-4 sm:p-5 flex-col shadow-sm">
               <Store className="text-[#8bc34b] w-7 h-7 sm:w-8 sm:h-8" />
               <div className="flex flex-col gap-1">
                 <h2 className="text-[#2C2C2C] text-sm sm:text-base font-bold leading-tight">
@@ -88,7 +186,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="flex flex-1 gap-3 rounded-xl border border-gray-200 bg-white p-4 sm:p-5 flex-col shadow-sm">
+            <div className="feature-card flex flex-1 gap-3 rounded-xl border border-gray-200 bg-white p-4 sm:p-5 flex-col shadow-sm">
               <Headphones className="text-[#8bc34b] w-7 h-7 sm:w-8 sm:h-8" />
               <div className="flex flex-col gap-1">
                 <h2 className="text-[#2C2C2C] text-sm sm:text-base font-bold leading-tight">
@@ -100,7 +198,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="flex flex-1 gap-3 rounded-xl border border-gray-200 bg-white p-4 sm:p-5 flex-col shadow-sm">
+            <div className="feature-card flex flex-1 gap-3 rounded-xl border border-gray-200 bg-white p-4 sm:p-5 flex-col shadow-sm">
               <BatteryCharging className="text-[#8bc34b] w-7 h-7 sm:w-8 sm:h-8" />
               <div className="flex flex-col gap-1">
                 <h2 className="text-[#2C2C2C] text-sm sm:text-base font-bold leading-tight">
@@ -134,7 +232,7 @@ export default function HomePage() {
 
           <div className="mt-8 sm:mt-10 lg:mt-12 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 w-full max-w-4xl">
             <div className="flex flex-col items-center">
-              <span className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#8bc34b]">
+              <span className="stat-number text-3xl sm:text-4xl md:text-5xl font-bold text-[#8bc34b]">
                 500+
               </span>
               <span className="text-[#2C2C2C] mt-2 font-medium text-sm sm:text-base">
@@ -148,7 +246,7 @@ export default function HomePage() {
               <span className="text-[#2C2C2C] mt-2 font-medium text-sm sm:text-base">Support</span>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#8bc34b]">
+              <span className="stat-number text-3xl sm:text-4xl md:text-5xl font-bold text-[#8bc34b]">
                 5
               </span>
               <span className="text-[#2C2C2C] mt-2 font-medium text-sm sm:text-base">
@@ -184,7 +282,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 lg:gap-8">
-            <div className="bg-white rounded-xl shadow-md p-6 sm:p-7 flex flex-col text-center items-center hover:shadow-xl transition-shadow">
+            <div className="solution-card bg-white rounded-xl shadow-md p-6 sm:p-7 flex flex-col text-center items-center hover:shadow-xl transition-shadow">
               <div className="bg-[#8bc34b]/20 rounded-full p-3 mb-4">
                 <Shield className="text-[#8bc34b] w-8 h-8" />
               </div>
@@ -203,7 +301,7 @@ export default function HomePage() {
               </a>
             </div>
 
-            <div className="bg-white rounded-xl shadow-md p-6 sm:p-7 flex flex-col text-center items-center hover:shadow-xl transition-shadow">
+            <div className="solution-card bg-white rounded-xl shadow-md p-6 sm:p-7 flex flex-col text-center items-center hover:shadow-xl transition-shadow">
               <div className="bg-[#8bc34b]/20 rounded-full p-3 mb-4">
                 <Video className="text-[#8bc34b] w-8 h-8" />
               </div>
@@ -222,7 +320,7 @@ export default function HomePage() {
               </a>
             </div>
 
-            <div className="bg-white rounded-xl shadow-md p-6 sm:p-7 flex flex-col text-center items-center hover:shadow-xl transition-shadow">
+            <div className="solution-card bg-white rounded-xl shadow-md p-6 sm:p-7 flex flex-col text-center items-center hover:shadow-xl transition-shadow">
               <div className="bg-[#8bc34b]/20 rounded-full p-3 mb-4">
                 <Construction className="text-[#8bc34b] w-8 h-8" />
               </div>
@@ -241,7 +339,7 @@ export default function HomePage() {
               </a>
             </div>
 
-            <div className="bg-white rounded-xl shadow-md p-6 sm:p-7 flex flex-col text-center items-center hover:shadow-xl transition-shadow">
+            <div className="solution-card bg-white rounded-xl shadow-md p-6 sm:p-7 flex flex-col text-center items-center hover:shadow-xl transition-shadow">
               <div className="bg-[#8bc34b]/20 rounded-full p-3 mb-4">
                 <BellRing className="text-[#8bc34b] w-8 h-8" />
               </div>
@@ -276,7 +374,7 @@ export default function HomePage() {
                 mind tailored for the unique challenges of our nation.
               </p>
               <ul className="mt-6 sm:mt-8 space-y-3 sm:space-y-4">
-                <li className="flex items-start">
+                <li className="why-choose-item flex items-start">
                   <CheckCircle2 className="text-[#8bc34b] mr-2 sm:mr-3 shrink-0 w-4 h-4 sm:w-5 sm:h-5 mt-0.5" />
                   <span className="text-sm sm:text-base">
                     <strong>Malawi&apos;s Power Reality:</strong> Our systems
@@ -284,7 +382,7 @@ export default function HomePage() {
                     power outages.
                   </span>
                 </li>
-                <li className="flex items-start">
+                <li className="why-choose-item flex items-start">
                   <CheckCircle2 className="text-[#8bc34b] mr-2 sm:mr-3 shrink-0 w-4 h-4 sm:w-5 sm:h-5 mt-0.5" />
                   <span className="text-sm sm:text-base">
                     <strong>Local Expertise:</strong> We understand the local
@@ -292,7 +390,7 @@ export default function HomePage() {
                     practical solutions.
                   </span>
                 </li>
-                <li className="flex items-start">
+                <li className="why-choose-item flex items-start">
                   <CheckCircle2 className="text-[#8bc34b] mr-2 sm:mr-3 shrink-0 w-4 h-4 sm:w-5 sm:h-5 mt-0.5" />
                   <span className="text-sm sm:text-base">
                     <strong>International Quality:</strong> We source
@@ -300,7 +398,7 @@ export default function HomePage() {
                     excellence.
                   </span>
                 </li>
-                <li className="flex items-start">
+                <li className="why-choose-item flex items-start">
                   <CheckCircle2 className="text-[#8bc34b] mr-2 sm:mr-3 shrink-0 w-4 h-4 sm:w-5 sm:h-5 mt-0.5" />
                   <span className="text-sm sm:text-base">
                     <strong>End-to-End Service:</strong> From your first call to
@@ -308,7 +406,7 @@ export default function HomePage() {
                     partner.
                   </span>
                 </li>
-                <li className="flex items-start">
+                <li className="why-choose-item flex items-start">
                   <CheckCircle2 className="text-[#8bc34b] mr-2 sm:mr-3 shrink-0 w-4 h-4 sm:w-5 sm:h-5 mt-0.5" />
                   <span className="text-sm sm:text-base">
                     <strong>Smart Technology:</strong> Control your security

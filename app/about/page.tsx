@@ -1,3 +1,5 @@
+"use client";
+
 import type { LucideIcon } from "lucide-react";
 import {
   Award,
@@ -13,6 +15,11 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const heroBackground =
   'linear-gradient(rgba(44, 44, 44, 0.6), rgba(44, 44, 44, 0.8)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDF9CsQarW0ipgl8mvxennmP0n3efJL-YFHtDupLhu9R1TkGt3H42vrsVbBI9tURCPVPOWQFTwtKJzZuO7Kuiem7XFk7jo-g7ox3yi1x6EM3Leq0b_31AyvU25Hqk74j_UyrY5RiEBYRdsQ63kGJVTSRgbZwoz87n1IVEVbpVzakPzuzA8CnJ9qay2zkgCyDdEGWEIoBuyAu4v4Tz0iu75ZIJhrM8YBkQ1aDxidQAG0DOLiSkv0ObAGLU6PZiQyCUGySBEetXLQ12XO")';
@@ -91,13 +98,126 @@ const commitments: Array<{
   },
 ];
 
-export const metadata: Metadata = {
-  title: "About Us - Khomarys Security Systems",
-};
-
 const AboutPage = () => {
+  const mainRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Hero animations
+      gsap.from(".hero-title", {
+        opacity: 0,
+        y: 50,
+        duration: 1,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+
+      gsap.from(".hero-subtitle", {
+        opacity: 0,
+        y: 30,
+        duration: 1,
+        delay: 0.2,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+
+      // Story section
+      gsap.from(".story-content", {
+        scrollTrigger: {
+          trigger: ".story-content",
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+        opacity: 0,
+        x: -50,
+        duration: 0.8,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+
+      gsap.from(".story-image", {
+        scrollTrigger: {
+          trigger: ".story-image",
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+        opacity: 0,
+        x: 50,
+        duration: 0.8,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+
+      // Vision section
+      gsap.from(".vision-content", {
+        scrollTrigger: {
+          trigger: ".vision-content",
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+        opacity: 0,
+        y: 30,
+        duration: 0.8,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+
+      // Core values cards
+      const valueCards = gsap.utils.toArray(".value-card");
+      valueCards.forEach((card, index) => {
+        gsap.from(card as Element, {
+          scrollTrigger: {
+            trigger: card as Element,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+          opacity: 0,
+          y: 50,
+          delay: index * 0.1,
+          duration: 0.8,
+          ease: "power3.out",
+          clearProps: "all",
+        });
+      });
+
+      // Commitment items
+      const commitmentItems = gsap.utils.toArray(".commitment-item");
+      commitmentItems.forEach((item, index) => {
+        gsap.from(item as Element, {
+          scrollTrigger: {
+            trigger: item as Element,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+          opacity: 0,
+          scale: 0.9,
+          delay: index * 0.15,
+          duration: 0.6,
+          ease: "back.out(1.7)",
+          clearProps: "all",
+        });
+      });
+
+      // CTA section
+      gsap.from(".cta-section", {
+        scrollTrigger: {
+          trigger: ".cta-section",
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+        opacity: 0,
+        y: 30,
+        duration: 0.8,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+    }, mainRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <main className="flex flex-col">
+    <main ref={mainRef} className="flex flex-col">
       <section className="px-4 py-12 sm:py-16 lg:py-24">
         <div
           className="mx-auto flex min-h-[380px] w-full max-w-6xl flex-col items-center justify-center gap-5 sm:gap-6 rounded-3xl px-5 py-10 text-center sm:min-h-[420px] sm:px-8 sm:py-12 lg:min-h-[520px] lg:px-10 lg:py-16"
@@ -105,10 +225,10 @@ const AboutPage = () => {
           aria-label="A photo of the Khomarys Security Systems team of technicians standing proudly in front of a modern building in Malawi."
         >
           <div className="flex max-w-3xl flex-col gap-3 sm:gap-4 text-white">
-            <h1 className="text-2xl font-black leading-tight tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
-              Intelligent Protection Built for Malawi’s Reality
+            <h1 className="hero-title text-2xl font-black leading-tight tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
+              Intelligent Protection Built for Malawi's Reality
             </h1>
-            <p className="text-sm font-medium text-white/80 sm:text-base md:text-lg lg:text-xl">
+            <p className="hero-subtitle text-sm font-medium text-white/80 sm:text-base md:text-lg lg:text-xl">
               Local expertise meets global standards. Protecting What Matters,
               Intelligently.
             </p>
@@ -118,7 +238,7 @@ const AboutPage = () => {
 
       <section className="px-4 py-12 sm:py-16 lg:py-24">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="flex flex-col gap-6">
+          <div className="story-content flex flex-col gap-6">
             <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
               Our Story
             </h2>
@@ -143,7 +263,7 @@ const AboutPage = () => {
               </p>
             </div>
           </div>
-          <div className="rounded-3xl bg-white p-1 shadow-xl">
+          <div className="story-image rounded-3xl bg-white p-1 shadow-xl">
             <div
               className="relative w-full overflow-hidden rounded-[26px]"
               style={{ aspectRatio: "4 / 3" }}
@@ -162,7 +282,7 @@ const AboutPage = () => {
       </section>
 
       <section className="bg-[#2C2C2C] px-4 py-16 text-white sm:py-24">
-        <div className="mx-auto flex w-full max-w-4xl flex-col items-center text-center">
+        <div className="vision-content mx-auto flex w-full max-w-4xl flex-col items-center text-center">
           <h2 className="text-sm font-semibold uppercase tracking-[0.3em] text-[#8bc34b]">
             Our Vision
           </h2>
@@ -172,7 +292,7 @@ const AboutPage = () => {
           <p className="mt-6 text-base leading-relaxed text-white/80 sm:text-lg">
             We envision a Malawi where every property is protected by smart,
             resilient security solutions that are impervious to power outages.
-            Our commitment is to innovate continuously, ensuring our clients’
+            Our commitment is to innovate continuously, ensuring our clients'
             safety is a constant, not a variable dependent on the national grid.
           </p>
         </div>
@@ -192,7 +312,7 @@ const AboutPage = () => {
           {coreValues.map(({ title, description, Icon }) => (
             <div
               key={title}
-              className="flex h-full flex-col rounded-2xl border border-[#8bc34b]/30 bg-white p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+              className="value-card flex h-full flex-col rounded-2xl border border-[#8bc34b]/30 bg-white p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
               <Icon className="size-12 text-[#8bc34b]" aria-hidden />
               <h3 className="mt-4 text-xl font-semibold text-[#2C2C2C]">
@@ -218,7 +338,7 @@ const AboutPage = () => {
         </div>
         <div className="mx-auto mt-12 grid w-full max-w-6xl grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           {commitments.map(({ title, description, Icon }) => (
-            <div key={title} className="flex flex-col items-center text-center">
+            <div key={title} className="commitment-item flex flex-col items-center text-center">
               <div className="flex size-16 items-center justify-center rounded-full bg-[#8bc34b] text-[#2C2C2C]">
                 <Icon className="size-8" aria-hidden />
               </div>
@@ -234,7 +354,7 @@ const AboutPage = () => {
       </section>
 
       <section className="px-4 py-16 sm:py-24">
-        <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-6 rounded-3xl bg-[#2C2C2C] px-6 py-10 text-center text-white shadow-2xl sm:px-12 sm:py-16">
+        <div className="cta-section mx-auto flex w-full max-w-5xl flex-col items-center gap-6 rounded-3xl bg-[#2C2C2C] px-6 py-10 text-center text-white shadow-2xl sm:px-12 sm:py-16">
           <h2 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
             Ready to Secure Your Property?
           </h2>

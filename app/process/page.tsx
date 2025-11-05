@@ -1,3 +1,5 @@
+"use client";
+
 import {
   AlarmClock,
   BookOpenCheck,
@@ -18,6 +20,11 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const heroBackground =
   'linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.55)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBzp12y8LOA8ujSY8OlRQUhdattcm_EvBqXe-U_8a6OKy61tMk1cwWISh6C4hxxtMx0YP8Klo6fAGmIUgXI3WnIGe5QfrghnvYySyvgM09--AdRxqII_H6z-DT7kYCCLhu8nPuyjzjTk9ZkDYGUxjrThTFMgnrKZCQ2PRexssIgfCeuSbhZGRAUlTek3Hm4PJbFBpXUs7OF5g6rrEHIi-Z5aRNeZIV5_4xZy4X_u9loK67AQV_DjgKGNhZjhW4nLbCSp3ERAYcpuc_y")';
@@ -156,13 +163,135 @@ const emergencySupport = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: "Our Process - Khomarys Security Systems",
-};
-
 const ProcessPage = () => {
+  const mainRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Hero animations
+      gsap.from(".hero-title", {
+        opacity: 0,
+        y: 50,
+        duration: 1,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+
+      gsap.from(".hero-subtitle", {
+        opacity: 0,
+        y: 30,
+        duration: 1,
+        delay: 0.2,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+
+      // Stage cards
+      const stageCards = gsap.utils.toArray(".stage-card");
+      stageCards.forEach((card, index) => {
+        gsap.from(card as Element, {
+          scrollTrigger: {
+            trigger: card as Element,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+          opacity: 0,
+          y: 50,
+          delay: index * 0.15,
+          duration: 0.8,
+          ease: "power3.out",
+          clearProps: "all",
+        });
+      });
+
+      // Benefit cards
+      const benefitCards = gsap.utils.toArray(".benefit-card");
+      benefitCards.forEach((card, index) => {
+        gsap.from(card as Element, {
+          scrollTrigger: {
+            trigger: card as Element,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+          opacity: 0,
+          scale: 0.95,
+          delay: index * 0.1,
+          duration: 0.6,
+          ease: "back.out(1.7)",
+          clearProps: "all",
+        });
+      });
+
+      // Quality pillars
+      const qualityPillars = gsap.utils.toArray(".quality-pillar");
+      qualityPillars.forEach((pillar, index) => {
+        gsap.from(pillar as Element, {
+          scrollTrigger: {
+            trigger: pillar as Element,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+          opacity: 0,
+          y: 30,
+          delay: index * 0.1,
+          duration: 0.6,
+          ease: "power3.out",
+          clearProps: "all",
+        });
+      });
+
+      // Service map image
+      gsap.from(".service-map", {
+        scrollTrigger: {
+          trigger: ".service-map",
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+        opacity: 0,
+        scale: 0.95,
+        duration: 0.8,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+
+      // Emergency support items
+      const supportItems = gsap.utils.toArray(".support-item");
+      supportItems.forEach((item, index) => {
+        gsap.from(item as Element, {
+          scrollTrigger: {
+            trigger: item as Element,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+          opacity: 0,
+          x: -30,
+          delay: index * 0.1,
+          duration: 0.6,
+          ease: "power3.out",
+          clearProps: "all",
+        });
+      });
+
+      // CTA section
+      gsap.from(".cta-section", {
+        scrollTrigger: {
+          trigger: ".cta-section",
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+        opacity: 0,
+        y: 30,
+        duration: 0.8,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+    }, mainRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <main className="flex flex-col">
+    <main ref={mainRef} className="flex flex-col">
       <section className="px-4 py-12 sm:py-16 lg:py-24">
         <div
           className="mx-auto flex min-h-[380px] w-full max-w-6xl flex-col items-center justify-center gap-5 sm:gap-6 rounded-3xl px-5 py-10 text-center text-white sm:min-h-[420px] sm:px-8 sm:py-12 lg:min-h-[520px] lg:px-10"
@@ -170,10 +299,10 @@ const ProcessPage = () => {
           aria-label="A professional technician carefully installing an automated gate system."
         >
           <div className="flex max-w-3xl flex-col gap-3 sm:gap-4">
-            <h1 className="text-2xl font-black leading-tight tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
+            <h1 className="hero-title text-2xl font-black leading-tight tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
               From Consultation to Installation: Your Security Journey
             </h1>
-            <p className="text-sm font-medium text-white/80 sm:text-base md:text-lg lg:text-xl">
+            <p className="hero-subtitle text-sm font-medium text-white/80 sm:text-base md:text-lg lg:text-xl">
               Professional service delivery at every step. Protecting what
               matters, intelligently.
             </p>
@@ -199,7 +328,7 @@ const ProcessPage = () => {
               return (
                 <div
                   key={step}
-                  className="flex h-full flex-col gap-4 rounded-2xl bg-white/90 p-6 shadow-sm ring-1 ring-[#dce2d4] transition hover:-translate-y-1 hover:shadow-lg"
+                  className="stage-card flex h-full flex-col gap-4 rounded-2xl bg-white/90 p-6 shadow-sm ring-1 ring-[#dce2d4] transition hover:-translate-y-1 hover:shadow-lg"
                 >
                   <div className="flex items-center justify-between">
                     <span className="rounded-full bg-[#8bc34b]/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#2C2C2C]">
@@ -251,7 +380,7 @@ const ProcessPage = () => {
             {benefits.map(({ title, description, Icon }) => (
               <div
                 key={title}
-                className="flex h-full flex-col items-center gap-3 rounded-2xl border border-[#dce2d4] bg-white p-6 text-center shadow-sm"
+                className="benefit-card flex h-full flex-col items-center gap-3 rounded-2xl border border-[#dce2d4] bg-white p-6 text-center shadow-sm"
               >
                 <Icon className="size-10 text-[#8bc34b]" aria-hidden />
                 <h3 className="text-lg font-semibold text-[#2C2C2C]">
@@ -280,7 +409,7 @@ const ProcessPage = () => {
               {qualityPillars.map(({ title, description }) => (
                 <div
                   key={title}
-                  className="flex flex-col gap-2 border-t border-[#dce2d4] pt-4"
+                  className="quality-pillar flex flex-col gap-2 border-t border-[#dce2d4] pt-4"
                 >
                   <p className="text-sm font-medium uppercase tracking-[0.12em] text-[#8bc34b]">
                     {title}
@@ -300,7 +429,7 @@ const ProcessPage = () => {
               Teams across the country provide prompt, reliable service for
               homes, businesses, and public facilities.
             </p>
-            <div className="overflow-hidden rounded-3xl border border-[#dce2d4] shadow-lg">
+            <div className="service-map overflow-hidden rounded-3xl border border-[#dce2d4] shadow-lg">
               <div className="relative w-full" style={{ aspectRatio: "4 / 3" }}>
                 <Image
                   alt="A map of Malawi showing primary service coverage areas."
@@ -341,7 +470,7 @@ const ProcessPage = () => {
             {emergencySupport.map(({ title, description, Icon }) => (
               <div
                 key={title}
-                className="flex items-start gap-3 rounded-2xl border border-white/20 bg-white/5 p-4"
+                className="support-item flex items-start gap-3 rounded-2xl border border-white/20 bg-white/5 p-4"
               >
                 <Icon className="mt-1 size-6 text-[#8bc34b]" aria-hidden />
                 <div>
@@ -355,7 +484,7 @@ const ProcessPage = () => {
       </section>
 
       <section className="px-4 py-16 sm:py-24">
-        <div className="mx-auto flex w-full max-w-4xl flex-col items-center gap-6 text-center">
+        <div className="cta-section mx-auto flex w-full max-w-4xl flex-col items-center gap-6 text-center">
           <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
             Ready to Secure Your Property?
           </h2>

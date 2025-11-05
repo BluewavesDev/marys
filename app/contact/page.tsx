@@ -1,3 +1,5 @@
+"use client";
+
 import {
   AlertTriangle,
   ArrowRight,
@@ -23,6 +25,11 @@ import {
   Zap,
 } from "lucide-react";
 import type { Metadata } from "next";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const heroBackground =
   'linear-gradient(rgba(44, 44, 44, 0.6), rgba(44, 44, 44, 0.8)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCpBBUKATE01tagBeh8O6BTL16IAOStXXvN1Ij_o5am_qgGGMPiw31LvQsV3tWkbe5gpmOPK-rMIKdBTjvC9G9JTFqFnvCX9cOQ14CHLxPu3xlWq8JPAMUrCBS-us7XDUk2BFHNmfUzyZsIVy4g4hHZwOYiNc_heXeM3ORdrlM8ZVa2i6Hg1006HPDgAyS2bY9yTwUK6ermIdE5YRP4z3NX9hbzinhBWCv5XUkOyIhc4gtVAa1cBCDA5JZktzoR6ichdxVFI3AsSALB")';
@@ -152,13 +159,121 @@ const sectorsServed = [
   { label: "NGOs", Icon: Globe2 },
 ];
 
-export const metadata: Metadata = {
-  title: "Contact Us - Khomarys Security Systems",
-};
-
 const ContactPage = () => {
+  const mainRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Hero animations
+      gsap.from(".hero-title", {
+        opacity: 0,
+        y: 50,
+        duration: 1,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+
+      gsap.from(".hero-subtitle", {
+        opacity: 0,
+        y: 30,
+        duration: 1,
+        delay: 0.2,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+
+      // Form animation
+      gsap.from(".contact-form", {
+        scrollTrigger: {
+          trigger: ".contact-form",
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+        opacity: 0,
+        x: -50,
+        duration: 0.8,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+
+      // Contact details cards
+      const contactCards = gsap.utils.toArray(".contact-card");
+      contactCards.forEach((card, index) => {
+        gsap.from(card as Element, {
+          scrollTrigger: {
+            trigger: card as Element,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+          opacity: 0,
+          y: 30,
+          delay: index * 0.15,
+          duration: 0.8,
+          ease: "power3.out",
+          clearProps: "all",
+        });
+      });
+
+      // Quick actions
+      const quickActions = gsap.utils.toArray(".quick-action");
+      quickActions.forEach((action, index) => {
+        gsap.from(action as Element, {
+          scrollTrigger: {
+            trigger: action as Element,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+          opacity: 0,
+          scale: 0.95,
+          delay: index * 0.1,
+          duration: 0.6,
+          ease: "back.out(1.7)",
+          clearProps: "all",
+        });
+      });
+
+      // Partnership benefits
+      const partnerBenefits = gsap.utils.toArray(".partner-benefit");
+      partnerBenefits.forEach((benefit, index) => {
+        gsap.from(benefit as Element, {
+          scrollTrigger: {
+            trigger: benefit as Element,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+          opacity: 0,
+          y: 40,
+          delay: index * 0.1,
+          duration: 0.8,
+          ease: "power3.out",
+          clearProps: "all",
+        });
+      });
+
+      // FAQ items
+      const faqItems = gsap.utils.toArray(".faq-item");
+      faqItems.forEach((item, index) => {
+        gsap.from(item as Element, {
+          scrollTrigger: {
+            trigger: item as Element,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+          opacity: 0,
+          x: -30,
+          delay: index * 0.1,
+          duration: 0.6,
+          ease: "power3.out",
+          clearProps: "all",
+        });
+      });
+    }, mainRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <main className="flex flex-col">
+    <main ref={mainRef} className="flex flex-col">
       <section className="px-4 py-12 sm:py-16 lg:py-24">
         <div
           className="mx-auto flex min-h-[400px] w-full max-w-6xl flex-col items-center justify-center gap-5 sm:gap-6 rounded-3xl px-5 py-10 text-center sm:min-h-[480px] sm:px-8 sm:py-12 lg:px-10"
@@ -166,10 +281,10 @@ const ContactPage = () => {
           aria-label="A modern, secure Malawian property with an automated gate."
         >
           <div className="flex max-w-3xl flex-col gap-3 sm:gap-4 text-white">
-            <h1 className="text-2xl font-black leading-tight tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
+            <h1 className="hero-title text-2xl font-black leading-tight tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
               Let&apos;s Secure Your Property Together
             </h1>
-            <p className="text-sm font-medium text-white/85 sm:text-base md:text-lg lg:text-xl">
+            <p className="hero-subtitle text-sm font-medium text-white/85 sm:text-base md:text-lg lg:text-xl">
               Get in touch for a free consultation and quote. Protecting what
               matters, intelligently.
             </p>
@@ -180,7 +295,7 @@ const ContactPage = () => {
       <section className="px-4 pb-12 sm:pb-16 lg:pb-24">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <form className="space-y-6" noValidate>
+            <form className="contact-form space-y-6" noValidate>
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 <label className="flex flex-col">
                   <span className="pb-2 text-base font-medium text-[#2C2C2C]">
@@ -327,7 +442,7 @@ const ContactPage = () => {
             </form>
           </div>
           <div className="space-y-8">
-            <div className="rounded-2xl border border-[#dce2d4] bg-white p-8 shadow-sm">
+            <div className="contact-card rounded-2xl border border-[#dce2d4] bg-white p-8 shadow-sm">
               <h3 className="mb-6 text-2xl font-bold text-[#2C2C2C]">
                 Contact Information
               </h3>
@@ -362,7 +477,7 @@ const ContactPage = () => {
                 )}
               </div>
             </div>
-            <div className="rounded-2xl border border-[#dce2d4] bg-white p-8 shadow-sm">
+            <div className="contact-card rounded-2xl border border-[#dce2d4] bg-white p-8 shadow-sm">
               <h3 className="mb-6 text-2xl font-bold text-[#2C2C2C]">
                 Quick Links
               </h3>
@@ -370,7 +485,7 @@ const ContactPage = () => {
                 {quickActions.map(({ label, Icon, href }) => (
                   <a
                     key={label}
-                    className="group flex items-center gap-3 text-sm font-medium text-[#2C2C2C]/80 transition hover:text-[#8bc34b]"
+                    className="quick-action group flex items-center gap-3 text-sm font-medium text-[#2C2C2C]/80 transition hover:text-[#8bc34b]"
                     href={href}
                   >
                     <Icon
@@ -400,7 +515,7 @@ const ContactPage = () => {
           </div>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {partnershipHighlights.map(({ title, description, Icon }) => (
-              <div key={title} className="flex items-start gap-4">
+              <div key={title} className="partner-benefit flex items-start gap-4">
                 <div className="flex size-12 items-center justify-center rounded-xl bg-[#8bc34b]/20 text-[#8bc34b]">
                   <Icon className="size-6" aria-hidden />
                 </div>
@@ -436,7 +551,7 @@ const ContactPage = () => {
             {faqs.map(({ question, answer }) => (
               <details
                 key={question}
-                className="group rounded-2xl border border-[#dce2d4] bg-white p-6 shadow-sm"
+                className="faq-item group rounded-2xl border border-[#dce2d4] bg-white p-6 shadow-sm"
               >
                 <summary className="flex cursor-pointer items-center justify-between gap-4 text-base font-semibold text-[#2C2C2C]">
                   {question}
