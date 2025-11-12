@@ -119,7 +119,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-2">
               <li className="flex items-center text-sm text-gray-400">
                 <Phone className="mr-2 w-4 h-4 text-[#04D522]" />
-                +265 123 456 789
+                +265 999 67 36 27
               </li>
               <li className="flex items-center text-sm text-gray-400">
                 <Mail className="mr-2 w-4 h-4 text-[#04D522]" />
@@ -137,7 +137,8 @@ export default function Footer() {
               Service Areas
             </h3>
             <p className="mt-4 text-sm text-gray-400">
-              Proudly serving Lilongwe, Blantyre, Mzuzu, and surrounding areas.
+              Proudly serving Lilongwe, Blantyre, Mzuzu, Zomba, and surrounding
+              areas across Malawi.
             </p>
           </div>
         </div>

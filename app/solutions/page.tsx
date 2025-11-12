@@ -1,5 +1,7 @@
 "use client";
 
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   AlertTriangle,
   BatteryCharging,
@@ -20,43 +22,13 @@ import {
   School,
   Video,
 } from "lucide-react";
-import type { Metadata } from "next";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const heroBackground =
   'linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.55)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDAvJf8cmJYz7kfWGy5gQvdU2W4RlwvGHHU7aCoU4Wz2T0ViKgU8jHB2R60Xt1_ZdK-v-jlToogUKLJVLDbi-DWNpIc6SxK7DDzFlgxZOBRYW2GMCg7lk_28nidm7xqwtdAFlLkrl-M1UT_R8QyQTo0FL1K1MkOkFnuWSyKSGym4eKUAfyoWS4MmOeSseKDgjJUUt9JdHsFdF_RdZxeixMtSwcPNdZO5UMw0SaC6bdAinjsUMo9fvyVmAjfBVOSfauWXdTACqOLF0f3")';
-
-const solutionCategories = [
-  {
-    title: "Gate Automation",
-    description:
-      "Reliable gate motors and controls that keep vehicles moving smoothly and securely.",
-    Icon: DoorOpen,
-  },
-  {
-    title: "Access Control",
-    description:
-      "Smart entry systems that ensure only authorised people get through your doors and gates.",
-    Icon: Key,
-  },
-  {
-    title: "Intercom Systems",
-    description:
-      "Crystal-clear audio and video communication for confident visitor screening.",
-    Icon: Video,
-  },
-  {
-    title: "Security Accessories",
-    description:
-      "Essential add-ons that complete your protection stack and boost reliability.",
-    Icon: Puzzle,
-  },
-];
 
 const slidingGateFeatures = [
   "Drive 500 and 1000 series options to match a wide range of gate weights.",
@@ -333,25 +305,69 @@ const SolutionsPage = () => {
           </p>
         </div>
         <div className="mx-auto mt-12 grid w-full max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {solutionCategories.map(({ title, description, Icon }) => (
-            <div
-              key={title}
-              className="category-card flex h-full flex-col items-center rounded-2xl border border-[#dce2d4] bg-gray-100 p-6 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
-            >
-              <div className="flex size-16 items-center justify-center rounded-full bg-[#04D522]/20 text-[#04D522]">
-                <Icon className="size-8" aria-hidden />
-              </div>
-              <h3 className="mt-4 text-xl font-semibold text-[#000922]">
-                {title}
-              </h3>
-              <p className="mt-3 grow text-base leading-relaxed text-[#000922]/75">
-                {description}
-              </p>
-              <button className="mt-4 text-sm font-semibold text-[#04D522] underline-offset-4 transition hover:underline">
-                Explore More
-              </button>
+          <a
+            href="/solutions/gate-automation"
+            className="category-card flex h-full flex-col items-center rounded-2xl border border-[#dce2d4] bg-gray-100 p-6 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+          >
+            <div className="flex size-16 items-center justify-center rounded-full bg-[#04D522]/20 text-[#04D522]">
+              <DoorOpen className="size-8" aria-hidden />
             </div>
-          ))}
+            <h3 className="mt-4 text-xl font-semibold text-[#000922]">
+              Gate Automation
+            </h3>
+            <p className="mt-3 grow text-base leading-relaxed text-[#000922]/75">
+              Reliable gate motors and controls that keep vehicles moving
+              smoothly and securely.
+            </p>
+          </a>
+
+          <a
+            href="/solutions/access-control"
+            className="category-card flex h-full flex-col items-center rounded-2xl border border-[#dce2d4] bg-gray-100 p-6 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+          >
+            <div className="flex size-16 items-center justify-center rounded-full bg-[#04D522]/20 text-[#04D522]">
+              <Key className="size-8" aria-hidden />
+            </div>
+            <h3 className="mt-4 text-xl font-semibold text-[#000922]">
+              Access Control
+            </h3>
+            <p className="mt-3 grow text-base leading-relaxed text-[#000922]/75">
+              Smart entry systems that ensure only authorised people get through
+              your doors and gates.
+            </p>
+          </a>
+
+          <a
+            href="/solutions/intercom-systems"
+            className="category-card flex h-full flex-col items-center rounded-2xl border border-[#dce2d4] bg-gray-100 p-6 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+          >
+            <div className="flex size-16 items-center justify-center rounded-full bg-[#04D522]/20 text-[#04D522]">
+              <Video className="size-8" aria-hidden />
+            </div>
+            <h3 className="mt-4 text-xl font-semibold text-[#000922]">
+              Intercom Systems
+            </h3>
+            <p className="mt-3 grow text-base leading-relaxed text-[#000922]/75">
+              Crystal-clear audio and video communication for confident visitor
+              screening.
+            </p>
+          </a>
+
+          <a
+            href="/solutions/security-accessories"
+            className="category-card flex h-full flex-col items-center rounded-2xl border border-[#dce2d4] bg-gray-100 p-6 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+          >
+            <div className="flex size-16 items-center justify-center rounded-full bg-[#04D522]/20 text-[#04D522]">
+              <Puzzle className="size-8" aria-hidden />
+            </div>
+            <h3 className="mt-4 text-xl font-semibold text-[#000922]">
+              Security Accessories
+            </h3>
+            <p className="mt-3 grow text-base leading-relaxed text-[#000922]/75">
+              Essential add-ons that complete your protection stack and boost
+              reliability.
+            </p>
+          </a>
         </div>
       </section>
 
@@ -593,6 +609,3 @@ const SolutionsPage = () => {
 };
 
 export default SolutionsPage;
-
-
-

@@ -66,7 +66,7 @@ export default function Header() {
           </nav>
           <div className="flex items-center gap-2">
             <button className="hidden sm:flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 sm:h-10 px-3 sm:px-4 bg-[#04D522] text-[#000922] text-xs sm:text-sm font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90 transition-colors">
-              <span className="truncate">Get Free Quote</span>
+              <span className="truncate">Free Consultation</span>
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -107,7 +107,7 @@ export default function Header() {
             </Link>
           ))}
           <button className="w-full mt-3 flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#04D522] text-[#000922] text-sm font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90 transition-colors">
-            <span className="truncate">Get Free Quote</span>
+            <span className="truncate">Free Consultation</span>
           </button>
         </nav>
       </div>

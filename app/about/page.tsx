@@ -1,5 +1,7 @@
 "use client";
 
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { LucideIcon } from "lucide-react";
 import {
   Award,
@@ -13,11 +15,8 @@ import {
   TrendingUp,
   UsersRound,
 } from "lucide-react";
-import type { Metadata } from "next";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -226,11 +225,11 @@ const AboutPage = () => {
         >
           <div className="flex max-w-3xl flex-col gap-3 sm:gap-4 text-white">
             <h1 className="hero-title text-2xl font-black leading-tight tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
-              Intelligent Protection Built for Malawi's Reality
+              Leading Provider of Intelligent Security Solutions in Malawi
             </h1>
             <p className="hero-subtitle text-sm font-medium text-white/80 sm:text-base md:text-lg lg:text-xl">
-              Local expertise meets global standards. Protecting What Matters,
-              Intelligently.
+              Combining cutting-edge technology with local expertise. Protecting
+              What Matters, Intelligently.
             </p>
           </div>
         </div>
@@ -243,23 +242,26 @@ const AboutPage = () => {
               Our Story
             </h2>
             <p className="text-base leading-relaxed text-[#000922] sm:text-lg">
-              Khomarys Security Systems is Malawi’s leading provider of
-              intelligent gate automation, access control, and intercom systems.
-              Established with a mission to deliver robust security solutions
-              tailored to our nation’s unique challenges, we blend international
-              quality standards with deep local expertise. Our systems are
-              engineered for resilience and reliability, ensuring dependable
-              protection despite frequent power interruptions.
+              Khomarys Security Systems is a leading provider of intelligent
+              security solutions in Malawi, specializing in comprehensive access
+              control, gate automation, intercom systems, and security
+              accessories. Established to meet the growing demand for
+              sophisticated security infrastructure in residential, commercial,
+              and industrial sectors, Khomarys combines cutting-edge technology
+              with local expertise to deliver reliable, user-friendly security
+              solutions tailored to the unique needs of Malawian homes and
+              businesses.
             </p>
             <div className="rounded-2xl border-l-4 border-[#04D522] bg-[#e8f4d8] px-6 py-5">
               <p className="text-lg font-bold tracking-tight text-[#000922]">
                 Our Mission
               </p>
               <p className="mt-2 text-base leading-relaxed text-[#000922] sm:text-lg">
-                To provide Malawian homes and businesses with intelligent,
-                reliable, and customized security solutions that offer complete
-                peace of mind, backed by exceptional local support and technical
-                expertise.
+                To provide Malawi with world-class security solutions that
+                combine advanced technology, exceptional service, and local
+                understanding, ensuring our clients&apos; peace of mind through
+                intelligent protection systems that adapt to their evolving
+                security needs.
               </p>
             </div>
           </div>
@@ -290,10 +292,17 @@ const AboutPage = () => {
             Security that never sleeps, even when the power does.
           </p>
           <p className="mt-6 text-base leading-relaxed text-white/80 sm:text-lg">
-            We envision a Malawi where every property is protected by smart,
-            resilient security solutions that are impervious to power outages.
-            Our commitment is to innovate continuously, ensuring our clients'
-            safety is a constant, not a variable dependent on the national grid.
+            In a nation where power cuts are part of daily life, we envision a
+            Malawi where every home, business, and institution enjoys
+            uninterrupted security protection regardless of infrastructure
+            challenges. We see automated gates gliding smoothly open during
+            blackouts, access control systems maintaining vigilance through the
+            night, and intercoms answering calls when the grid fails. This is
+            security reimagined for Malawi&apos;s reality: resilient,
+            intelligent, and always on duty. We are building a future where no
+            Malawian ever has to choose between reliable power and reliable
+            protection, where technology adapts to our context rather than the
+            other way around.
           </p>
         </div>
       </section>
@@ -338,7 +347,10 @@ const AboutPage = () => {
         </div>
         <div className="mx-auto mt-12 grid w-full max-w-6xl grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           {commitments.map(({ title, description, Icon }) => (
-            <div key={title} className="commitment-item flex flex-col items-center text-center">
+            <div
+              key={title}
+              className="commitment-item flex flex-col items-center text-center"
+            >
               <div className="flex size-16 items-center justify-center rounded-full bg-[#04D522] text-[#000922]">
                 <Icon className="size-8" aria-hidden />
               </div>
@@ -378,6 +390,3 @@ const AboutPage = () => {
 };
 
 export default AboutPage;
-
-
-

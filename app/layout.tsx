@@ -11,9 +11,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Khomarys Security Systems - Smart Security for the Modern World",
+  title: "Khomarys Security Systems - Protecting What Matters, Intelligently",
   description:
-    "Security that never sleeps, even when the power does. Protecting Malawian homes and businesses with intelligent gate automation, access control, and intercom systems designed for our reality.",
+    "Leading provider of intelligent security solutions in Malawi. Specializing in gate automation, access control, intercom systems, and security accessories. Security that never sleeps, even when the power does.",
 };
 
 export default function RootLayout({
@@ -35,4 +35,3 @@ export default function RootLayout({
     </html>
   );
 }
-

@@ -1,5 +1,7 @@
 "use client";
 
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   BatteryCharging,
   BellRing,
@@ -13,8 +15,6 @@ import {
   Video,
 } from "lucide-react";
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -77,7 +77,9 @@ export default function HomePage() {
           ease: "power1.inOut",
           snap: { textContent: 1 },
           onUpdate: function () {
-            stat.textContent = Math.ceil(this.targets()[0].textContent) + (target?.includes('+') ? '+' : '');
+            stat.textContent =
+              Math.ceil(this.targets()[0].textContent) +
+              (target?.includes("+") ? "+" : "");
           },
         });
       });
@@ -126,12 +128,13 @@ export default function HomePage() {
           >
             <div className="flex flex-col gap-3 sm:gap-4 max-w-2xl sm:max-w-3xl lg:max-w-4xl w-full">
               <h1 className="hero-title text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black leading-tight tracking-tighter">
-                Smart Security Systems For The Modern World
+                Protecting What Matters, Intelligently
               </h1>
               <h2 className="hero-subtitle text-gray-200 text-sm sm:text-base md:text-lg font-normal leading-relaxed">
-                Security that never sleeps, even when the power does. Protecting
-                Malawian homes and businesses with intelligent gate automation,
-                access control, and intercom systems designed for our reality.
+                Malawi&apos;s leading provider of intelligent security
+                solutions. Specializing in gate automation, access control,
+                intercom systems, and security accessories. Security that never
+                sleeps, even when the power does.
               </h2>
             </div>
             <div className="hero-buttons flex w-full max-w-xl flex-col gap-3 sm:flex-row sm:justify-center">
@@ -218,15 +221,15 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
           <div>
             <h4 className="text-[#04D522] text-xs sm:text-sm font-bold leading-normal tracking-[0.015em] uppercase">
-              Trust &amp; Credibility
+              Trusted Security Partner
             </h4>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#000922] mt-2">
-              Protecting What Matters Most!
+              Proven Track Record Across Malawi
             </h2>
             <p className="text-gray-600 text-sm sm:text-base font-normal leading-normal mt-3 sm:mt-4 max-w-2xl">
-              We have a proven track record of delivering reliable security
-              solutions across Malawi. Our commitment to quality and local
-              expertise is why customers trust us.
+              Growing portfolio of satisfied residential, commercial, and
+              institutional clients. Our commitment to quality and local
+              expertise is why Malawians trust us.
             </p>
           </div>
 
@@ -243,7 +246,9 @@ export default function HomePage() {
               <span className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#04D522]">
                 24/7
               </span>
-              <span className="text-[#000922] mt-2 font-medium text-sm sm:text-base">Support</span>
+              <span className="text-[#000922] mt-2 font-medium text-sm sm:text-base">
+                Support
+              </span>
             </div>
             <div className="flex flex-col items-center">
               <span className="stat-number text-3xl sm:text-4xl md:text-5xl font-bold text-[#04D522]">
@@ -287,18 +292,12 @@ export default function HomePage() {
                 <Shield className="text-[#04D522] w-8 h-8" />
               </div>
               <h3 className="text-lg font-bold text-[#000922]">
-                Small Home Security
+                Gate Automation
               </h3>
               <p className="text-gray-600 mt-2 text-sm leading-relaxed grow">
-                Affordable, reliable packages designed to keep your home and
-                loved ones safe.
+                Reliable gate motors and controls for sliding and swing gates
+                with battery backup for uninterrupted operation.
               </p>
-              <a
-                className="text-[#04D522] font-bold text-sm mt-4 hover:underline"
-                href="#"
-              >
-                Learn More
-              </a>
             </div>
 
             <div className="solution-card bg-gray-100 rounded-xl shadow-md p-6 sm:p-7 flex flex-col text-center items-center hover:shadow-xl transition-shadow">
@@ -306,18 +305,12 @@ export default function HomePage() {
                 <Video className="text-[#04D522] w-8 h-8" />
               </div>
               <h3 className="text-lg font-bold text-[#000922]">
-                Remote Video Surveillance
+                Access Control Systems
               </h3>
               <p className="text-gray-600 mt-2 text-sm leading-relaxed grow">
-                Monitor your property from anywhere in the world with our smart
-                camera systems.
+                Smart entry systems including remote controls, keypads, RFID,
+                and biometric readers for authorized access.
               </p>
-              <a
-                className="text-[#04D522] font-bold text-sm mt-4 hover:underline"
-                href="#"
-              >
-                Learn More
-              </a>
             </div>
 
             <div className="solution-card bg-gray-100 rounded-xl shadow-md p-6 sm:p-7 flex flex-col text-center items-center hover:shadow-xl transition-shadow">
@@ -325,18 +318,12 @@ export default function HomePage() {
                 <Construction className="text-[#04D522] w-8 h-8" />
               </div>
               <h3 className="text-lg font-bold text-[#000922]">
-                Professional Installation
+                Intercom Systems
               </h3>
               <p className="text-gray-600 mt-2 text-sm leading-relaxed grow">
-                Our certified technicians ensure your system is installed
-                correctly for optimal performance.
+                Crystal-clear audio and HD video communication for confident
+                visitor screening with smartphone integration.
               </p>
-              <a
-                className="text-[#04D522] font-bold text-sm mt-4 hover:underline"
-                href="#"
-              >
-                Learn More
-              </a>
             </div>
 
             <div className="solution-card bg-gray-100 rounded-xl shadow-md p-6 sm:p-7 flex flex-col text-center items-center hover:shadow-xl transition-shadow">
@@ -344,18 +331,12 @@ export default function HomePage() {
                 <BellRing className="text-[#04D522] w-8 h-8" />
               </div>
               <h3 className="text-lg font-bold text-[#000922]">
-                24/7 Alarm Monitoring
+                Security Accessories
               </h3>
               <p className="text-gray-600 mt-2 text-sm leading-relaxed grow">
-                Immediate response to any security breach, ensuring rapid
-                assistance when you need it most.
+                Essential add-ons including safety beams, battery backups,
+                magnetic locks, and warning systems.
               </p>
-              <a
-                className="text-[#04D522] font-bold text-sm mt-4 hover:underline"
-                href="#"
-              >
-                Learn More
-              </a>
             </div>
           </div>
         </div>
@@ -367,51 +348,51 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 sm:gap-10 lg:gap-12 items-start">
             <div className="lg:col-span-2">
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">
-                The Future of Security in Malawi Starts Here
+                Why Choose Khomarys Security Systems?
               </h2>
               <p className="mt-3 sm:mt-4 text-gray-300 text-sm sm:text-base leading-relaxed">
-                We don&apos;t just sell security systems; we deliver peace of
-                mind tailored for the unique challenges of our nation.
+                We combine local expertise with global standards to deliver
+                security solutions tailored for Malawi&apos;s unique challenges.
               </p>
               <ul className="mt-6 sm:mt-8 space-y-3 sm:space-y-4">
                 <li className="why-choose-item flex items-start">
                   <CheckCircle2 className="text-[#04D522] mr-2 sm:mr-3 shrink-0 w-4 h-4 sm:w-5 sm:h-5 mt-0.5" />
                   <span className="text-sm sm:text-base">
-                    <strong>Malawi&apos;s Power Reality:</strong> Our systems
-                    are built with robust battery backups to stay online during
-                    power outages.
+                    <strong>Local Expertise with Global Standards:</strong> As a
+                    Malawian company, we understand unique security challenges
+                    while delivering international quality solutions.
                   </span>
                 </li>
                 <li className="why-choose-item flex items-start">
                   <CheckCircle2 className="text-[#04D522] mr-2 sm:mr-3 shrink-0 w-4 h-4 sm:w-5 sm:h-5 mt-0.5" />
                   <span className="text-sm sm:text-base">
-                    <strong>Local Expertise:</strong> We understand the local
-                    context, from security risks to infrastructure, providing
-                    practical solutions.
+                    <strong>Power Resilience Solutions:</strong> Battery backup
+                    and solar-compatible systems ensure uninterrupted security
+                    protection during power cuts.
                   </span>
                 </li>
                 <li className="why-choose-item flex items-start">
                   <CheckCircle2 className="text-[#04D522] mr-2 sm:mr-3 shrink-0 w-4 h-4 sm:w-5 sm:h-5 mt-0.5" />
                   <span className="text-sm sm:text-base">
-                    <strong>International Quality:</strong> We source
-                    world-class technology and adhere to global standards of
-                    excellence.
+                    <strong>Comprehensive Solutions:</strong> From consultation
+                    to installation, maintenance, and upgrades—we provide
+                    end-to-end security solutions under one roof.
                   </span>
                 </li>
                 <li className="why-choose-item flex items-start">
                   <CheckCircle2 className="text-[#04D522] mr-2 sm:mr-3 shrink-0 w-4 h-4 sm:w-5 sm:h-5 mt-0.5" />
                   <span className="text-sm sm:text-base">
-                    <strong>End-to-End Service:</strong> From your first call to
-                    ongoing maintenance, we&apos;re your dedicated security
-                    partner.
+                    <strong>Technical Excellence:</strong> Trained technicians
+                    with expertise to handle complex installations and integrate
+                    multiple security systems seamlessly.
                   </span>
                 </li>
                 <li className="why-choose-item flex items-start">
                   <CheckCircle2 className="text-[#04D522] mr-2 sm:mr-3 shrink-0 w-4 h-4 sm:w-5 sm:h-5 mt-0.5" />
                   <span className="text-sm sm:text-base">
-                    <strong>Smart Technology:</strong> Control your security
-                    from your phone with intuitive, easy-to-use mobile
-                    applications.
+                    <strong>After Sales Support:</strong> Our commitment
+                    continues beyond installation with ongoing maintenance,
+                    technical support, and system upgrades.
                   </span>
                 </li>
               </ul>
@@ -443,11 +424,11 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto py-10 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-8 text-center">
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#000922]">
-              Ready to Secure Your Property?
+              Ready to Protect What Matters?
             </h2>
             <p className="mt-2 text-sm sm:text-base text-[#000922]/80">
-              Let&apos;s discuss your security needs. Our consultations are
-              free, with no obligation.
+              Get a free security consultation and discover intelligent
+              protection solutions tailored for your property.
             </p>
             <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
               <button className="inline-flex w-full sm:w-auto min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-11 sm:h-12 px-4 sm:px-5 bg-[#000922] text-white text-sm sm:text-base font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90 transition-colors">
@@ -463,6 +444,3 @@ export default function HomePage() {
     </main>
   );
 }
-
-
-
