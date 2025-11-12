@@ -22,7 +22,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const heroBackground =
-  'linear-gradient(rgba(44, 44, 44, 0.6), rgba(44, 44, 44, 0.8)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDF9CsQarW0ipgl8mvxennmP0n3efJL-YFHtDupLhu9R1TkGt3H42vrsVbBI9tURCPVPOWQFTwtKJzZuO7Kuiem7XFk7jo-g7ox3yi1x6EM3Leq0b_31AyvU25Hqk74j_UyrY5RiEBYRdsQ63kGJVTSRgbZwoz87n1IVEVbpVzakPzuzA8CnJ9qay2zkgCyDdEGWEIoBuyAu4v4Tz0iu75ZIJhrM8YBkQ1aDxidQAG0DOLiSkv0ObAGLU6PZiQyCUGySBEetXLQ12XO")';
+  'linear-gradient(rgba(0, 9, 34, 0.6), rgba(0, 9, 34, 0.8)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDF9CsQarW0ipgl8mvxennmP0n3efJL-YFHtDupLhu9R1TkGt3H42vrsVbBI9tURCPVPOWQFTwtKJzZuO7Kuiem7XFk7jo-g7ox3yi1x6EM3Leq0b_31AyvU25Hqk74j_UyrY5RiEBYRdsQ63kGJVTSRgbZwoz87n1IVEVbpVzakPzuzA8CnJ9qay2zkgCyDdEGWEIoBuyAu4v4Tz0iu75ZIJhrM8YBkQ1aDxidQAG0DOLiSkv0ObAGLU6PZiQyCUGySBEetXLQ12XO")';
 
 const coreValues: Array<{
   title: string;
@@ -239,10 +239,10 @@ const AboutPage = () => {
       <section className="px-4 py-12 sm:py-16 lg:py-24">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="story-content flex flex-col gap-6">
-            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
+            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#000922] sm:text-4xl">
               Our Story
             </h2>
-            <p className="text-base leading-relaxed text-[#2C2C2C] sm:text-lg">
+            <p className="text-base leading-relaxed text-[#000922] sm:text-lg">
               Khomarys Security Systems is Malawi’s leading provider of
               intelligent gate automation, access control, and intercom systems.
               Established with a mission to deliver robust security solutions
@@ -251,11 +251,11 @@ const AboutPage = () => {
               engineered for resilience and reliability, ensuring dependable
               protection despite frequent power interruptions.
             </p>
-            <div className="rounded-2xl border-l-4 border-[#8bc34b] bg-[#e8f4d8] px-6 py-5">
-              <p className="text-lg font-bold tracking-tight text-[#2C2C2C]">
+            <div className="rounded-2xl border-l-4 border-[#04D522] bg-[#e8f4d8] px-6 py-5">
+              <p className="text-lg font-bold tracking-tight text-[#000922]">
                 Our Mission
               </p>
-              <p className="mt-2 text-base leading-relaxed text-[#2C2C2C] sm:text-lg">
+              <p className="mt-2 text-base leading-relaxed text-[#000922] sm:text-lg">
                 To provide Malawian homes and businesses with intelligent,
                 reliable, and customized security solutions that offer complete
                 peace of mind, backed by exceptional local support and technical
@@ -263,7 +263,7 @@ const AboutPage = () => {
               </p>
             </div>
           </div>
-          <div className="story-image rounded-3xl bg-white p-1 shadow-xl">
+          <div className="story-image rounded-3xl bg-gray-100 p-1 shadow-xl">
             <div
               className="relative w-full overflow-hidden rounded-[26px]"
               style={{ aspectRatio: "4 / 3" }}
@@ -281,9 +281,9 @@ const AboutPage = () => {
         </div>
       </section>
 
-      <section className="bg-[#2C2C2C] px-4 py-16 text-white sm:py-24">
+      <section className="bg-[#000922] px-4 py-16 text-white sm:py-24">
         <div className="vision-content mx-auto flex w-full max-w-4xl flex-col items-center text-center">
-          <h2 className="text-sm font-semibold uppercase tracking-[0.3em] text-[#8bc34b]">
+          <h2 className="text-sm font-semibold uppercase tracking-[0.3em] text-[#04D522]">
             Our Vision
           </h2>
           <p className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl md:text-5xl">
@@ -300,10 +300,10 @@ const AboutPage = () => {
 
       <section className="px-4 py-16 sm:py-24">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center text-center">
-          <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
+          <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#000922] sm:text-4xl">
             Our Core Values
           </h2>
-          <p className="mt-4 max-w-2xl text-base text-[#2C2C2C] sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base text-[#000922] sm:text-lg">
             The principles that guide every installation, service call, and
             client interaction.
           </p>
@@ -312,13 +312,13 @@ const AboutPage = () => {
           {coreValues.map(({ title, description, Icon }) => (
             <div
               key={title}
-              className="value-card flex h-full flex-col rounded-2xl border border-[#8bc34b]/30 bg-white p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+              className="value-card flex h-full flex-col rounded-2xl border border-[#04D522]/30 bg-gray-100 p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
-              <Icon className="size-12 text-[#8bc34b]" aria-hidden />
-              <h3 className="mt-4 text-xl font-semibold text-[#2C2C2C]">
+              <Icon className="size-12 text-[#04D522]" aria-hidden />
+              <h3 className="mt-4 text-xl font-semibold text-[#000922]">
                 {title}
               </h3>
-              <p className="mt-3 text-base leading-relaxed text-[#2C2C2C]/80">
+              <p className="mt-3 text-base leading-relaxed text-[#000922]/80">
                 {description}
               </p>
             </div>
@@ -328,10 +328,10 @@ const AboutPage = () => {
 
       <section className="bg-[#e8f4d8] px-4 py-16 sm:py-24">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center text-center">
-          <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
+          <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#000922] sm:text-4xl">
             Our Commitment to Malawi
           </h2>
-          <p className="mt-4 max-w-2xl text-base text-[#2C2C2C] sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base text-[#000922] sm:text-lg">
             We are more than a security company; we are partners in building a
             safer, more prosperous Malawi.
           </p>
@@ -339,13 +339,13 @@ const AboutPage = () => {
         <div className="mx-auto mt-12 grid w-full max-w-6xl grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           {commitments.map(({ title, description, Icon }) => (
             <div key={title} className="commitment-item flex flex-col items-center text-center">
-              <div className="flex size-16 items-center justify-center rounded-full bg-[#8bc34b] text-[#2C2C2C]">
+              <div className="flex size-16 items-center justify-center rounded-full bg-[#04D522] text-[#000922]">
                 <Icon className="size-8" aria-hidden />
               </div>
-              <h3 className="mt-4 text-lg font-semibold text-[#2C2C2C]">
+              <h3 className="mt-4 text-lg font-semibold text-[#000922]">
                 {title}
               </h3>
-              <p className="mt-2 text-base leading-relaxed text-[#2C2C2C]/80">
+              <p className="mt-2 text-base leading-relaxed text-[#000922]/80">
                 {description}
               </p>
             </div>
@@ -354,7 +354,7 @@ const AboutPage = () => {
       </section>
 
       <section className="px-4 py-16 sm:py-24">
-        <div className="cta-section mx-auto flex w-full max-w-5xl flex-col items-center gap-6 rounded-3xl bg-[#2C2C2C] px-6 py-10 text-center text-white shadow-2xl sm:px-12 sm:py-16">
+        <div className="cta-section mx-auto flex w-full max-w-5xl flex-col items-center gap-6 rounded-3xl bg-[#000922] px-6 py-10 text-center text-white shadow-2xl sm:px-12 sm:py-16">
           <h2 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
             Ready to Secure Your Property?
           </h2>
@@ -364,10 +364,10 @@ const AboutPage = () => {
             intelligent, reliable protection.
           </p>
           <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row">
-            <button className="flex h-12 items-center justify-center rounded-xl bg-[#8bc34b] px-6 text-base font-semibold text-[#2C2C2C] transition hover:opacity-90">
+            <button className="flex h-12 items-center justify-center rounded-xl bg-[#04D522] px-6 text-base font-semibold text-[#000922] transition hover:opacity-90">
               Get Free Assessment
             </button>
-            <button className="flex h-12 items-center justify-center rounded-xl border border-white px-6 text-base font-semibold text-white transition hover:bg-white hover:text-[#2C2C2C]">
+            <button className="flex h-12 items-center justify-center rounded-xl border border-white px-6 text-base font-semibold text-white transition hover:bg-gray-100 hover:text-[#000922]">
               View Our Work
             </button>
           </div>
@@ -378,3 +378,6 @@ const AboutPage = () => {
 };
 
 export default AboutPage;
+
+
+

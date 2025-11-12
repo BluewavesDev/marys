@@ -312,10 +312,10 @@ const ProcessPage = () => {
 
       <section className="px-4 py-12 sm:py-16 lg:py-24">
         <div className="mx-auto flex w-full max-w-4xl flex-col items-center text-center">
-          <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
+          <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#000922] sm:text-4xl">
             Our 5-Stage Process for Peace of Mind
           </h2>
-          <p className="mt-4 max-w-3xl text-base text-[#2C2C2C]/70 sm:text-lg">
+          <p className="mt-4 max-w-3xl text-base text-[#000922]/70 sm:text-lg">
             A refined, transparent journey that keeps you informed from the
             first call to ongoing support.
           </p>
@@ -328,33 +328,33 @@ const ProcessPage = () => {
               return (
                 <div
                   key={step}
-                  className="stage-card flex h-full flex-col gap-4 rounded-2xl bg-white/90 p-6 shadow-sm ring-1 ring-[#dce2d4] transition hover:-translate-y-1 hover:shadow-lg"
+                  className="stage-card flex h-full flex-col gap-4 rounded-2xl bg-gray-100/90 p-6 shadow-sm ring-1 ring-[#dce2d4] transition hover:-translate-y-1 hover:shadow-lg"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="rounded-full bg-[#8bc34b]/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#2C2C2C]">
+                    <span className="rounded-full bg-[#04D522]/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#000922]">
                       {step}
                     </span>
-                    <span className="flex size-10 items-center justify-center rounded-full bg-[#8bc34b]/15">
-                      <Icon className="size-5 text-[#8bc34b]" aria-hidden />
+                    <span className="flex size-10 items-center justify-center rounded-full bg-[#04D522]/15">
+                      <Icon className="size-5 text-[#04D522]" aria-hidden />
                     </span>
                   </div>
                   <div className="space-y-2">
-                    <h3 className="text-lg font-semibold text-[#2C2C2C]">
+                    <h3 className="text-lg font-semibold text-[#000922]">
                       {title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-[#2C2C2C]/75">
+                    <p className="text-sm leading-relaxed text-[#000922]/75">
                       {description}
                     </p>
                   </div>
                   <div className="mt-auto">
-                    <div className="h-1 w-full rounded-full bg-[#8bc34b]/20">
+                    <div className="h-1 w-full rounded-full bg-[#04D522]/20">
                       <div
-                        className="h-1 rounded-full bg-[#8bc34b]"
+                        className="h-1 rounded-full bg-[#04D522]"
                         style={{ width: `${stageProgress}%` }}
                         aria-hidden
                       />
                     </div>
-                    <p className="mt-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#2C2C2C]/50">
+                    <p className="mt-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#000922]/50">
                       {index + 1} of {stages.length}
                     </p>
                   </div>
@@ -365,13 +365,13 @@ const ProcessPage = () => {
         </div>
       </section>
 
-      <section className="bg-[#f7f8f6] px-4 py-16 sm:py-24">
+      <section className="bg-gray-100 px-4 py-16 sm:py-24">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-10">
           <div className="text-center">
-            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
+            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#000922] sm:text-4xl">
               Proven Service Delivery Excellence
             </h2>
-            <p className="mt-4 max-w-3xl text-base text-[#2C2C2C]/70 sm:mx-auto sm:text-lg">
+            <p className="mt-4 max-w-3xl text-base text-[#000922]/70 sm:mx-auto sm:text-lg">
               Our structured process ensures a seamless experience from start to
               finish, giving you reliability and peace of mind.
             </p>
@@ -380,13 +380,13 @@ const ProcessPage = () => {
             {benefits.map(({ title, description, Icon }) => (
               <div
                 key={title}
-                className="benefit-card flex h-full flex-col items-center gap-3 rounded-2xl border border-[#dce2d4] bg-white p-6 text-center shadow-sm"
+                className="benefit-card flex h-full flex-col items-center gap-3 rounded-2xl border border-[#dce2d4] bg-gray-100 p-6 text-center shadow-sm"
               >
-                <Icon className="size-10 text-[#8bc34b]" aria-hidden />
-                <h3 className="text-lg font-semibold text-[#2C2C2C]">
+                <Icon className="size-10 text-[#04D522]" aria-hidden />
+                <h3 className="text-lg font-semibold text-[#000922]">
                   {title}
                 </h3>
-                <p className="text-sm leading-relaxed text-[#2C2C2C]/70">
+                <p className="text-sm leading-relaxed text-[#000922]/70">
                   {description}
                 </p>
               </div>
@@ -398,10 +398,10 @@ const ProcessPage = () => {
       <section className="px-4 py-16 sm:py-24">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-16 lg:grid-cols-2">
           <div className="flex flex-col gap-6">
-            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
+            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#000922] sm:text-4xl">
               Our Commitment to Quality
             </h2>
-            <p className="text-base text-[#2C2C2C]/75 sm:text-lg">
+            <p className="text-base text-[#000922]/75 sm:text-lg">
               Every step is guided by rigorous standards so your system is
               reliable, durable, and ready for Malawi’s realities.
             </p>
@@ -411,10 +411,10 @@ const ProcessPage = () => {
                   key={title}
                   className="quality-pillar flex flex-col gap-2 border-t border-[#dce2d4] pt-4"
                 >
-                  <p className="text-sm font-medium uppercase tracking-[0.12em] text-[#8bc34b]">
+                  <p className="text-sm font-medium uppercase tracking-[0.12em] text-[#04D522]">
                     {title}
                   </p>
-                  <p className="text-sm leading-relaxed text-[#2C2C2C]/75">
+                  <p className="text-sm leading-relaxed text-[#000922]/75">
                     {description}
                   </p>
                 </div>
@@ -422,10 +422,10 @@ const ProcessPage = () => {
             </div>
           </div>
           <div className="flex flex-col gap-6">
-            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
+            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#000922] sm:text-4xl">
               Serving All of Malawi
             </h2>
-            <p className="text-base text-[#2C2C2C]/75 sm:text-lg">
+            <p className="text-base text-[#000922]/75 sm:text-lg">
               Teams across the country provide prompt, reliable service for
               homes, businesses, and public facilities.
             </p>
@@ -440,7 +440,7 @@ const ProcessPage = () => {
                 />
               </div>
             </div>
-            <p className="text-sm text-[#2C2C2C]/60">
+            <p className="text-sm text-[#000922]/60">
               Primary service areas include Lilongwe, Blantyre, Mzuzu, and
               Zomba, with nationwide coverage available on request.
             </p>
@@ -448,7 +448,7 @@ const ProcessPage = () => {
         </div>
       </section>
 
-      <section className="bg-[#2C2C2C] px-4 py-16 text-white sm:py-24">
+      <section className="bg-[#000922] px-4 py-16 text-white sm:py-24">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
           <div className="flex flex-col gap-4">
             <h2 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
@@ -459,7 +459,7 @@ const ProcessPage = () => {
               dedicated support team is always on standby.
             </p>
             <a
-              className="mt-4 inline-flex items-center gap-3 text-2xl font-semibold text-[#8bc34b] transition hover:text-[#8bc34b]/80 sm:text-3xl"
+              className="mt-4 inline-flex items-center gap-3 text-2xl font-semibold text-[#04D522] transition hover:text-[#04D522]/80 sm:text-3xl"
               href="tel:+265123456789"
             >
               <PhoneCall className="size-7" aria-hidden />
@@ -470,9 +470,9 @@ const ProcessPage = () => {
             {emergencySupport.map(({ title, description, Icon }) => (
               <div
                 key={title}
-                className="support-item flex items-start gap-3 rounded-2xl border border-white/20 bg-white/5 p-4"
+                className="support-item flex items-start gap-3 rounded-2xl border border-white/20 bg-gray-100/5 p-4"
               >
-                <Icon className="mt-1 size-6 text-[#8bc34b]" aria-hidden />
+                <Icon className="mt-1 size-6 text-[#04D522]" aria-hidden />
                 <div>
                   <h3 className="text-base font-semibold">{title}</h3>
                   <p className="text-sm text-white/70">{description}</p>
@@ -485,14 +485,14 @@ const ProcessPage = () => {
 
       <section className="px-4 py-16 sm:py-24">
         <div className="cta-section mx-auto flex w-full max-w-4xl flex-col items-center gap-6 text-center">
-          <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
+          <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#000922] sm:text-4xl">
             Ready to Secure Your Property?
           </h2>
-          <p className="max-w-2xl text-base text-[#2C2C2C]/75 sm:text-lg">
+          <p className="max-w-2xl text-base text-[#000922]/75 sm:text-lg">
             Take the first step toward robust, intelligent security tailored for
             Malawi. Our team is ready for a free, no-obligation consultation.
           </p>
-          <button className="flex h-12 items-center justify-center rounded-xl bg-[#8bc34b] px-6 text-base font-semibold text-[#2C2C2C] transition hover:opacity-90">
+          <button className="flex h-12 items-center justify-center rounded-xl bg-[#04D522] px-6 text-base font-semibold text-[#000922] transition hover:opacity-90">
             <CalendarDays className="mr-2 size-5" aria-hidden />
             Schedule Your Free Consultation
           </button>
@@ -503,3 +503,6 @@ const ProcessPage = () => {
 };
 
 export default ProcessPage;
+
+
+

@@ -24,12 +24,15 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#2C2C2C] text-white">
+    <footer className="bg-[#000922] text-white">
       <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
-            <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-              <div className="size-6 text-[#8bc34b]">
+            <Link
+              href="/"
+              className="flex items-center gap-3 hover:opacity-80 transition-opacity"
+            >
+              <div className="size-6 text-[#04D522]">
                 <svg
                   fill="none"
                   viewBox="0 0 48 48"
@@ -56,8 +59,8 @@ export default function Footer() {
                     <Link
                       className={`text-sm transition-colors ${
                         isActive(link.href)
-                          ? "text-[#8bc34b] font-semibold"
-                          : "text-gray-400 hover:text-white"
+                          ? "text-[#04D522] font-semibold"
+                          : "text-gray-400 hover:text-[#04D522]"
                       }`}
                       href={link.href}
                     >
@@ -75,22 +78,34 @@ export default function Footer() {
             </h3>
             <ul className="mt-4 space-y-2">
               <li>
-                <a className="text-sm text-gray-400 hover:text-white" href="#">
+                <a
+                  className="text-sm text-gray-400 hover:text-[#04D522]"
+                  href="#"
+                >
                   Residential
                 </a>
               </li>
               <li>
-                <a className="text-sm text-gray-400 hover:text-white" href="#">
+                <a
+                  className="text-sm text-gray-400 hover:text-[#04D522]"
+                  href="#"
+                >
                   Commercial
                 </a>
               </li>
               <li>
-                <a className="text-sm text-gray-400 hover:text-white" href="#">
+                <a
+                  className="text-sm text-gray-400 hover:text-[#04D522]"
+                  href="#"
+                >
                   Gate Automation
                 </a>
               </li>
               <li>
-                <a className="text-sm text-gray-400 hover:text-white" href="#">
+                <a
+                  className="text-sm text-gray-400 hover:text-[#04D522]"
+                  href="#"
+                >
                   Battery Backups
                 </a>
               </li>
@@ -103,15 +118,15 @@ export default function Footer() {
             </h3>
             <ul className="mt-4 space-y-2">
               <li className="flex items-center text-sm text-gray-400">
-                <Phone className="mr-2 w-4 h-4" />
+                <Phone className="mr-2 w-4 h-4 text-[#04D522]" />
                 +265 123 456 789
               </li>
               <li className="flex items-center text-sm text-gray-400">
-                <Mail className="mr-2 w-4 h-4" />
+                <Mail className="mr-2 w-4 h-4 text-[#04D522]" />
                 info@khomarys.com
               </li>
               <li className="flex items-center text-sm text-gray-400">
-                <MapPin className="mr-2 w-4 h-4" />
+                <MapPin className="mr-2 w-4 h-4 text-[#04D522]" />
                 Lilongwe, Malawi
               </li>
             </ul>
@@ -127,7 +142,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-gray-700 pt-8 text-center text-sm text-gray-500">
+        <div className="mt-8 border-t border-white/10 pt-8 text-center text-sm text-gray-500">
           <p>© 2024 Khomarys Security Systems. All rights reserved.</p>
         </div>
       </div>

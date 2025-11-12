@@ -24,7 +24,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} font-display antialiased bg-[#f7f8f6] text-gray-800`}
+        className={`${inter.variable} font-display antialiased bg-gray-100 text-gray-800`}
       >
         <div className="relative w-full flex flex-col overflow-x-hidden">
           <Header />
@@ -35,3 +35,4 @@ export default function RootLayout({
     </html>
   );
 }
+

@@ -10,10 +10,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: "#8bc34b",
+        primary: "#04D522",
+        accent: "#04D522",
         "background-light": "#f7f8f6",
-        "background-dark": "#191e14",
-        charcoal: "#2C2C2C",
+        "background-dark": "#000922",
+        charcoal: "#000922",
+        heading: "#000922",
       },
       fontFamily: {
         display: ["var(--font-inter)", "sans-serif"],

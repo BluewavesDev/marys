@@ -32,7 +32,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const heroBackground =
-  'linear-gradient(rgba(44, 44, 44, 0.6), rgba(44, 44, 44, 0.8)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCpBBUKATE01tagBeh8O6BTL16IAOStXXvN1Ij_o5am_qgGGMPiw31LvQsV3tWkbe5gpmOPK-rMIKdBTjvC9G9JTFqFnvCX9cOQ14CHLxPu3xlWq8JPAMUrCBS-us7XDUk2BFHNmfUzyZsIVy4g4hHZwOYiNc_heXeM3ORdrlM8ZVa2i6Hg1006HPDgAyS2bY9yTwUK6ermIdE5YRP4z3NX9hbzinhBWCv5XUkOyIhc4gtVAa1cBCDA5JZktzoR6ichdxVFI3AsSALB")';
+  'linear-gradient(rgba(0, 9, 34, 0.6), rgba(0, 9, 34, 0.8)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCpBBUKATE01tagBeh8O6BTL16IAOStXXvN1Ij_o5am_qgGGMPiw31LvQsV3tWkbe5gpmOPK-rMIKdBTjvC9G9JTFqFnvCX9cOQ14CHLxPu3xlWq8JPAMUrCBS-us7XDUk2BFHNmfUzyZsIVy4g4hHZwOYiNc_heXeM3ORdrlM8ZVa2i6Hg1006HPDgAyS2bY9yTwUK6ermIdE5YRP4z3NX9hbzinhBWCv5XUkOyIhc4gtVAa1cBCDA5JZktzoR6ichdxVFI3AsSALB")';
 
 const contactDetails = [
   {
@@ -298,11 +298,11 @@ const ContactPage = () => {
             <form className="contact-form space-y-6" noValidate>
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 <label className="flex flex-col">
-                  <span className="pb-2 text-base font-medium text-[#2C2C2C]">
+                  <span className="pb-2 text-base font-medium text-[#000922]">
                     Full Name*
                   </span>
                   <input
-                    className="h-12 rounded-xl border border-gray-300 bg-white px-4 text-base text-[#2C2C2C] shadow-sm transition focus:border-[#8bc34b] focus:outline-none focus:ring-2 focus:ring-[#8bc34b]/40"
+                    className="h-12 rounded-xl border border-gray-300 bg-gray-100 px-4 text-base text-[#000922] shadow-sm transition focus:border-[#04D522] focus:outline-none focus:ring-2 focus:ring-[#04D522]/40"
                     placeholder="Enter your full name"
                     name="fullName"
                     type="text"
@@ -310,11 +310,11 @@ const ContactPage = () => {
                   />
                 </label>
                 <label className="flex flex-col">
-                  <span className="pb-2 text-base font-medium text-[#2C2C2C]">
+                  <span className="pb-2 text-base font-medium text-[#000922]">
                     Phone Number*
                   </span>
                   <input
-                    className="h-12 rounded-xl border border-gray-300 bg-white px-4 text-base text-[#2C2C2C] shadow-sm transition focus:border-[#8bc34b] focus:outline-none focus:ring-2 focus:ring-[#8bc34b]/40"
+                    className="h-12 rounded-xl border border-gray-300 bg-gray-100 px-4 text-base text-[#000922] shadow-sm transition focus:border-[#04D522] focus:outline-none focus:ring-2 focus:ring-[#04D522]/40"
                     placeholder="e.g., 0999 123 456"
                     name="phone"
                     type="tel"
@@ -323,11 +323,11 @@ const ContactPage = () => {
                 </label>
               </div>
               <label className="flex flex-col">
-                <span className="pb-2 text-base font-medium text-[#2C2C2C]">
+                <span className="pb-2 text-base font-medium text-[#000922]">
                   Email Address*
                 </span>
                 <input
-                  className="h-12 rounded-xl border border-gray-300 bg-white px-4 text-base text-[#2C2C2C] shadow-sm transition focus:border-[#8bc34b] focus:outline-none focus:ring-2 focus:ring-[#8bc34b]/40"
+                  className="h-12 rounded-xl border border-gray-300 bg-gray-100 px-4 text-base text-[#000922] shadow-sm transition focus:border-[#04D522] focus:outline-none focus:ring-2 focus:ring-[#04D522]/40"
                   placeholder="your.email@example.com"
                   name="email"
                   type="email"
@@ -336,11 +336,11 @@ const ContactPage = () => {
               </label>
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 <label className="flex flex-col">
-                  <span className="pb-2 text-base font-medium text-[#2C2C2C]">
+                  <span className="pb-2 text-base font-medium text-[#000922]">
                     Property Location
                   </span>
                   <select
-                    className="h-12 rounded-xl border border-gray-300 bg-white px-4 text-base text-[#2C2C2C] shadow-sm transition focus:border-[#8bc34b] focus:outline-none focus:ring-2 focus:ring-[#8bc34b]/40"
+                    className="h-12 rounded-xl border border-gray-300 bg-gray-100 px-4 text-base text-[#000922] shadow-sm transition focus:border-[#04D522] focus:outline-none focus:ring-2 focus:ring-[#04D522]/40"
                     name="location"
                   >
                     <option value="Lilongwe">Lilongwe</option>
@@ -351,11 +351,11 @@ const ContactPage = () => {
                   </select>
                 </label>
                 <label className="flex flex-col">
-                  <span className="pb-2 text-base font-medium text-[#2C2C2C]">
+                  <span className="pb-2 text-base font-medium text-[#000922]">
                     Property Type
                   </span>
                   <select
-                    className="h-12 rounded-xl border border-gray-300 bg-white px-4 text-base text-[#2C2C2C] shadow-sm transition focus:border-[#8bc34b] focus:outline-none focus:ring-2 focus:ring-[#8bc34b]/40"
+                    className="h-12 rounded-xl border border-gray-300 bg-gray-100 px-4 text-base text-[#000922] shadow-sm transition focus:border-[#04D522] focus:outline-none focus:ring-2 focus:ring-[#04D522]/40"
                     name="propertyType"
                   >
                     <option value="Residential">Residential</option>
@@ -366,7 +366,7 @@ const ContactPage = () => {
                 </label>
               </div>
               <div>
-                <p className="pb-3 text-base font-medium text-[#2C2C2C]">
+                <p className="pb-3 text-base font-medium text-[#000922]">
                   Service Interested In
                 </p>
                 <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
@@ -379,10 +379,10 @@ const ContactPage = () => {
                   ].map((label) => (
                     <label
                       key={label}
-                      className="flex items-center gap-2 text-sm text-[#2C2C2C]"
+                      className="flex items-center gap-2 text-sm text-[#000922]"
                     >
                       <input
-                        className="size-5 rounded border-gray-300 text-[#8bc34b] focus:ring-[#8bc34b]/40"
+                        className="size-5 rounded border-gray-300 text-[#04D522] focus:ring-[#04D522]/40"
                         type="checkbox"
                         name="services"
                         value={label}
@@ -393,17 +393,17 @@ const ContactPage = () => {
                 </div>
               </div>
               <label className="flex flex-col">
-                <span className="pb-2 text-base font-medium text-[#2C2C2C]">
+                <span className="pb-2 text-base font-medium text-[#000922]">
                   Message / Additional Details
                 </span>
                 <textarea
-                  className="h-32 rounded-xl border border-gray-300 bg-white p-4 text-base text-[#2C2C2C] shadow-sm transition focus:border-[#8bc34b] focus:outline-none focus:ring-2 focus:ring-[#8bc34b]/40"
+                  className="h-32 rounded-xl border border-gray-300 bg-gray-100 p-4 text-base text-[#000922] shadow-sm transition focus:border-[#04D522] focus:outline-none focus:ring-2 focus:ring-[#04D522]/40"
                   placeholder="Tell us more about your security needs..."
                   name="message"
                 />
               </label>
               <div>
-                <p className="pb-3 text-base font-medium text-[#2C2C2C]">
+                <p className="pb-3 text-base font-medium text-[#000922]">
                   Preferred Contact Method
                 </p>
                 <div className="flex flex-col gap-4 md:flex-row">
@@ -414,10 +414,10 @@ const ContactPage = () => {
                   ].map(({ label, value }) => (
                     <label
                       key={value}
-                      className="flex items-center gap-2 text-sm text-[#2C2C2C]"
+                      className="flex items-center gap-2 text-sm text-[#000922]"
                     >
                       <input
-                        className="size-5 border-gray-300 text-[#8bc34b] focus:ring-[#8bc34b]/40"
+                        className="size-5 border-gray-300 text-[#04D522] focus:ring-[#04D522]/40"
                         type="radio"
                         name="contactMethod"
                         value={value}
@@ -429,7 +429,7 @@ const ContactPage = () => {
               </div>
               <div className="pt-4">
                 <button
-                  className="flex h-12 w-full items-center justify-center rounded-xl bg-[#8bc34b] px-8 text-base font-semibold text-[#2C2C2C] transition hover:opacity-90 md:w-auto"
+                  className="flex h-12 w-full items-center justify-center rounded-xl bg-[#04D522] px-8 text-base font-semibold text-[#000922] transition hover:opacity-90 md:w-auto"
                   type="submit"
                 >
                   Request Free Consultation
@@ -442,8 +442,8 @@ const ContactPage = () => {
             </form>
           </div>
           <div className="space-y-8">
-            <div className="contact-card rounded-2xl border border-[#dce2d4] bg-white p-8 shadow-sm">
-              <h3 className="mb-6 text-2xl font-bold text-[#2C2C2C]">
+            <div className="contact-card rounded-2xl border border-[#dce2d4] bg-gray-100 p-8 shadow-sm">
+              <h3 className="mb-6 text-2xl font-bold text-[#000922]">
                 Contact Information
               </h3>
               <div className="space-y-5">
@@ -451,23 +451,23 @@ const ContactPage = () => {
                   ({ title, value, supporting, Icon, href }) => (
                     <div key={title} className="flex items-start gap-4">
                       <Icon
-                        className="mt-1 size-5 text-[#8bc34b]"
+                        className="mt-1 size-5 text-[#04D522]"
                         aria-hidden
                       />
-                      <div className="text-sm text-[#2C2C2C]">
+                      <div className="text-sm text-[#000922]">
                         <p className="font-semibold">{title}</p>
                         {href ? (
                           <a
-                            className="text-[#2C2C2C]/70 transition hover:text-[#8bc34b]"
+                            className="text-[#000922]/70 transition hover:text-[#04D522]"
                             href={href}
                           >
                             {value}
                           </a>
                         ) : (
-                          <p className="text-[#2C2C2C]/70">{value}</p>
+                          <p className="text-[#000922]/70">{value}</p>
                         )}
                         {supporting?.map((line) => (
-                          <p key={line} className="text-[#2C2C2C]/70">
+                          <p key={line} className="text-[#000922]/70">
                             {line}
                           </p>
                         ))}
@@ -477,19 +477,19 @@ const ContactPage = () => {
                 )}
               </div>
             </div>
-            <div className="contact-card rounded-2xl border border-[#dce2d4] bg-white p-8 shadow-sm">
-              <h3 className="mb-6 text-2xl font-bold text-[#2C2C2C]">
+            <div className="contact-card rounded-2xl border border-[#dce2d4] bg-gray-100 p-8 shadow-sm">
+              <h3 className="mb-6 text-2xl font-bold text-[#000922]">
                 Quick Links
               </h3>
               <div className="space-y-3">
                 {quickActions.map(({ label, Icon, href }) => (
                   <a
                     key={label}
-                    className="quick-action group flex items-center gap-3 text-sm font-medium text-[#2C2C2C]/80 transition hover:text-[#8bc34b]"
+                    className="quick-action group flex items-center gap-3 text-sm font-medium text-[#000922]/80 transition hover:text-[#04D522]"
                     href={href}
                   >
                     <Icon
-                      className="size-5 text-[#8bc34b] transition group-hover:translate-x-0.5"
+                      className="size-5 text-[#04D522] transition group-hover:translate-x-0.5"
                       aria-hidden
                     />
                     {label}
@@ -501,13 +501,13 @@ const ContactPage = () => {
         </div>
       </section>
 
-      <section className="bg-white px-4 py-16 sm:py-24">
+      <section className="bg-gray-100 px-4 py-16 sm:py-24">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-12">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
+            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#000922] sm:text-4xl">
               Partner With Us
             </h2>
-            <p className="mt-4 text-lg text-[#2C2C2C]/70">
+            <p className="mt-4 text-lg text-[#000922]/70">
               We welcome partnerships with property developers, architects,
               security providers, and contractors to deliver exceptional value
               across Malawi.
@@ -516,20 +516,20 @@ const ContactPage = () => {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {partnershipHighlights.map(({ title, description, Icon }) => (
               <div key={title} className="partner-benefit flex items-start gap-4">
-                <div className="flex size-12 items-center justify-center rounded-xl bg-[#8bc34b]/20 text-[#8bc34b]">
+                <div className="flex size-12 items-center justify-center rounded-xl bg-[#04D522]/20 text-[#04D522]">
                   <Icon className="size-6" aria-hidden />
                 </div>
                 <div className="space-y-2">
-                  <h3 className="text-lg font-semibold text-[#2C2C2C]">
+                  <h3 className="text-lg font-semibold text-[#000922]">
                     {title}
                   </h3>
-                  <p className="text-sm text-[#2C2C2C]/70">{description}</p>
+                  <p className="text-sm text-[#000922]/70">{description}</p>
                 </div>
               </div>
             ))}
           </div>
           <div className="text-center">
-            <button className="mx-auto flex h-12 items-center justify-center rounded-xl bg-[#8bc34b] px-6 text-base font-semibold text-[#2C2C2C] transition hover:opacity-90">
+            <button className="mx-auto flex h-12 items-center justify-center rounded-xl bg-[#04D522] px-6 text-base font-semibold text-[#000922] transition hover:opacity-90">
               Explore Partnership Opportunities
             </button>
           </div>
@@ -539,10 +539,10 @@ const ContactPage = () => {
       <section className="px-4 py-16 sm:py-24">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-12">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
+            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#000922] sm:text-4xl">
               Frequently Asked Questions
             </h2>
-            <p className="mt-4 text-lg text-[#2C2C2C]/70">
+            <p className="mt-4 text-lg text-[#000922]/70">
               Have a question? We&apos;ve got answers. If you cannot find what
               you are looking for, contact us directly.
             </p>
@@ -551,16 +551,16 @@ const ContactPage = () => {
             {faqs.map(({ question, answer }) => (
               <details
                 key={question}
-                className="faq-item group rounded-2xl border border-[#dce2d4] bg-white p-6 shadow-sm"
+                className="faq-item group rounded-2xl border border-[#dce2d4] bg-gray-100 p-6 shadow-sm"
               >
-                <summary className="flex cursor-pointer items-center justify-between gap-4 text-base font-semibold text-[#2C2C2C]">
+                <summary className="flex cursor-pointer items-center justify-between gap-4 text-base font-semibold text-[#000922]">
                   {question}
                   <ChevronDown
-                    className="size-5 text-[#8bc34b] transition group-open:rotate-180"
+                    className="size-5 text-[#04D522] transition group-open:rotate-180"
                     aria-hidden
                   />
                 </summary>
-                <p className="mt-4 text-sm text-[#2C2C2C]/70">{answer}</p>
+                <p className="mt-4 text-sm text-[#000922]/70">{answer}</p>
               </details>
             ))}
           </div>
@@ -570,10 +570,10 @@ const ContactPage = () => {
       <section className="px-4 pb-16 sm:pb-24">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-12">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
+            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#000922] sm:text-4xl">
               Our Service Coverage
             </h2>
-            <p className="mt-4 text-lg text-[#2C2C2C]/70">
+            <p className="mt-4 text-lg text-[#000922]/70">
               We proudly serve the major cities of Malawi and offer extended
               coverage nationwide.
             </p>
@@ -591,16 +591,16 @@ const ContactPage = () => {
         </div>
       </section>
 
-      <section className="bg-[#8bc34b]/15 px-4 py-12">
+      <section className="bg-[#04D522]/15 px-4 py-12">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-8 text-center">
-          <h3 className="text-2xl font-bold text-[#2C2C2C]">
+          <h3 className="text-2xl font-bold text-[#000922]">
             Join 500+ satisfied clients who trust Khomarys with their security
           </h3>
           <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6 opacity-70">
             {sectorsServed.map(({ label, Icon }) => (
               <div
                 key={label}
-                className="flex flex-col items-center gap-2 text-[#2C2C2C]"
+                className="flex flex-col items-center gap-2 text-[#000922]"
               >
                 <Icon className="size-10" aria-hidden />
                 <span className="text-sm font-medium">{label}</span>
@@ -610,25 +610,25 @@ const ContactPage = () => {
         </div>
       </section>
 
-      <section className="bg-[#8bc34b] px-4 py-16">
-        <div className="mx-auto flex w-full max-w-4xl flex-col items-center gap-6 text-center text-[#2C2C2C]">
+      <section className="bg-[#04D522] px-4 py-16">
+        <div className="mx-auto flex w-full max-w-4xl flex-col items-center gap-6 text-center text-[#000922]">
           <h2 className="text-3xl font-extrabold sm:text-4xl">
             Ready to Upgrade Your Security?
           </h2>
-          <p className="text-lg text-[#2C2C2C]/80">
+          <p className="text-lg text-[#000922]/80">
             Secure your peace of mind today. Our team is ready to provide a
             tailored solution for your property.
           </p>
           <div className="flex w-full flex-col items-center justify-center gap-4 md:flex-row">
             <a
-              className="flex h-14 w-full items-center justify-center rounded-xl bg-[#2C2C2C] px-8 text-lg font-semibold text-white transition hover:bg-black md:w-auto"
+              className="flex h-14 w-full items-center justify-center rounded-xl bg-[#000922] px-8 text-lg font-semibold text-white transition hover:bg-black md:w-auto"
               href="tel:+265999673627"
             >
               <PhoneCall className="mr-2 size-6" aria-hidden />
               Call Now: +265 999 67 36 27
             </a>
             <a
-              className="flex h-14 w-full items-center justify-center rounded-xl border-2 border-[#2C2C2C] px-8 text-lg font-semibold text-[#2C2C2C] transition hover:bg-[#2C2C2C] hover:text-white md:w-auto"
+              className="flex h-14 w-full items-center justify-center rounded-xl border-2 border-[#000922] px-8 text-lg font-semibold text-[#000922] transition hover:bg-[#000922] hover:text-white md:w-auto"
               href="#"
             >
               <CalendarCheck className="mr-2 size-6" aria-hidden />
@@ -642,3 +642,6 @@ const ContactPage = () => {
 };
 
 export default ContactPage;
+
+
+

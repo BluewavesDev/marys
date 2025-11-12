@@ -287,10 +287,10 @@ const ProjectsPage = () => {
       <section className="px-4 py-12 sm:py-16 lg:py-24">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-12">
           <div className="text-center">
-            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
+            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#000922] sm:text-4xl">
               Our Portfolio
             </h2>
-            <p className="mt-3 text-base text-[#2C2C2C]/70 sm:text-lg">
+            <p className="mt-3 text-base text-[#000922]/70 sm:text-lg">
               Protecting What Matters, Intelligently
             </p>
           </div>
@@ -300,8 +300,8 @@ const ProjectsPage = () => {
                 key={label}
                 className={`category-button flex h-10 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition ${
                   isActive
-                    ? "bg-[#8bc34b] text-[#2C2C2C] shadow"
-                    : "border border-[#8bc34b]/40 bg-white text-[#2C2C2C] hover:bg-[#8bc34b]/15"
+                    ? "bg-[#04D522] text-[#000922] shadow"
+                    : "border border-[#04D522]/40 bg-gray-100 text-[#000922] hover:bg-[#04D522]/15"
                 }`}
                 type="button"
                 aria-pressed={isActive}
@@ -315,7 +315,7 @@ const ProjectsPage = () => {
               ({ category, title, location, description, image, imageAlt }) => (
                 <div
                   key={title}
-                  className="portfolio-card flex h-full flex-col overflow-hidden rounded-2xl border border-[#dce2d4] bg-white shadow-sm transition hover:shadow-lg"
+                  className="portfolio-card flex h-full flex-col overflow-hidden rounded-2xl border border-[#dce2d4] bg-gray-100 shadow-sm transition hover:shadow-lg"
                 >
                   <div
                     className="relative w-full"
@@ -330,19 +330,19 @@ const ProjectsPage = () => {
                     />
                   </div>
                   <div className="flex flex-col gap-3 px-5 pb-6 pt-4">
-                    <span className="inline-flex w-fit -translate-y-3 rounded-full bg-[#8bc34b]/20 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#2C2C2C]">
+                    <span className="inline-flex w-fit -translate-y-3 rounded-full bg-[#04D522]/20 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#000922]">
                       {category}
                     </span>
-                    <h3 className="text-lg font-semibold text-[#2C2C2C]">
+                    <h3 className="text-lg font-semibold text-[#000922]">
                       {title}
                     </h3>
-                    <div className="flex items-center gap-2 text-sm text-[#2C2C2C]/60">
+                    <div className="flex items-center gap-2 text-sm text-[#000922]/60">
                       <MapPin className="size-4" aria-hidden />
                       <span>{location}</span>
                     </div>
-                    <p className="text-sm text-[#2C2C2C]/70">{description}</p>
+                    <p className="text-sm text-[#000922]/70">{description}</p>
                     <a
-                      className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#8bc34b] transition hover:text-[#8bc34b]/80"
+                      className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#04D522] transition hover:text-[#04D522]/80"
                       href="#"
                     >
                       View Details
@@ -356,13 +356,13 @@ const ProjectsPage = () => {
         </div>
       </section>
 
-      <section className="bg-[#f7f8f6] px-4 py-16 sm:py-24">
+      <section className="bg-gray-100 px-4 py-16 sm:py-24">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-12">
           <div className="text-center">
-            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
+            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#000922] sm:text-4xl">
               What Our Clients Say
             </h2>
-            <p className="mt-3 text-base text-[#2C2C2C]/70 sm:text-lg">
+            <p className="mt-3 text-base text-[#000922]/70 sm:text-lg">
               Building trust, one installation at a time.
             </p>
           </div>
@@ -374,9 +374,9 @@ const ProjectsPage = () => {
               return (
                 <div
                   key={name}
-                  className="testimonial-card flex h-full flex-col rounded-2xl bg-white p-8 shadow-lg"
+                  className="testimonial-card flex h-full flex-col rounded-2xl bg-gray-100 p-8 shadow-lg"
                 >
-                  <div className="flex text-[#8bc34b]">
+                  <div className="flex text-[#04D522]">
                     {Array.from({ length: fullStars }).map((_, index) => (
                       <Star
                         key={`star-${name}-${index}`}
@@ -386,7 +386,7 @@ const ProjectsPage = () => {
                     ))}
                     {hasHalfStar && <StarHalf className="size-5" aria-hidden />}
                   </div>
-                  <blockquote className="mt-4 grow text-base leading-relaxed text-[#2C2C2C]/75">
+                  <blockquote className="mt-4 grow text-base leading-relaxed text-[#000922]/75">
                     &ldquo;{quote}&rdquo;
                   </blockquote>
                   <footer className="mt-6 flex items-center gap-4">
@@ -399,13 +399,13 @@ const ProjectsPage = () => {
                         width={48}
                       />
                     ) : (
-                      <div className="flex size-12 items-center justify-center rounded-full bg-[#8bc34b]/20 text-[#8bc34b]">
+                      <div className="flex size-12 items-center justify-center rounded-full bg-[#04D522]/20 text-[#04D522]">
                         <Building2 className="size-6" aria-hidden />
                       </div>
                     )}
                     <div>
-                      <p className="font-semibold text-[#2C2C2C]">{name}</p>
-                      <p className="text-sm text-[#2C2C2C]/60">{role}</p>
+                      <p className="font-semibold text-[#000922]">{name}</p>
+                      <p className="text-sm text-[#000922]/60">{role}</p>
                     </div>
                   </footer>
                 </div>
@@ -415,7 +415,7 @@ const ProjectsPage = () => {
         </div>
       </section>
 
-      <section className="bg-[#2C2C2C] px-4 py-16 sm:py-24">
+      <section className="bg-[#000922] px-4 py-16 sm:py-24">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-12">
           <h2 className="text-3xl font-bold leading-tight tracking-tight text-white text-center sm:text-4xl">
             Numbers That Matter
@@ -423,7 +423,7 @@ const ProjectsPage = () => {
           <div className="grid grid-cols-2 gap-8 text-center text-white md:grid-cols-3 lg:grid-cols-5">
             {stats.map(({ value, label, Icon }) => (
               <div key={label} className="stat-item flex flex-col items-center gap-2">
-                <Icon className="size-10 text-[#8bc34b]" aria-hidden />
+                <Icon className="size-10 text-[#04D522]" aria-hidden />
                 <p className="text-4xl font-black">{value}</p>
                 <p className="text-sm text-white/70">{label}</p>
               </div>
@@ -434,14 +434,14 @@ const ProjectsPage = () => {
 
       <section className="px-4 py-16 sm:py-24">
         <div className="cta-section mx-auto flex w-full max-w-2xl flex-col items-center gap-6 text-center">
-          <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#2C2C2C] sm:text-4xl">
+          <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#000922] sm:text-4xl">
             See Your Property&apos;s Potential
           </h2>
-          <p className="text-lg text-[#2C2C2C]/70">
+          <p className="text-lg text-[#000922]/70">
             Let our experts design a security solution tailored to your unique
             needs, ensuring resilience and peace of mind.
           </p>
-          <button className="flex h-12 items-center justify-center rounded-xl bg-[#8bc34b] px-6 text-base font-semibold text-[#2C2C2C] transition hover:opacity-90">
+          <button className="flex h-12 items-center justify-center rounded-xl bg-[#04D522] px-6 text-base font-semibold text-[#000922] transition hover:opacity-90">
             Request a Custom Security Design
             <ArrowRight className="ml-2 size-5" aria-hidden />
           </button>
@@ -452,3 +452,6 @@ const ProjectsPage = () => {
 };
 
 export default ProjectsPage;
+
+
+

@@ -26,11 +26,14 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-sm">
+    <header className="sticky top-0 z-50 w-full bg-[#000922] backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between border-b border-solid border-gray-200 py-3">
-          <Link href="/" className="flex items-center gap-2 sm:gap-3 text-gray-700 hover:text-[#8bc34b] transition-colors">
-            <div className="size-5 sm:size-6 text-[#8bc34b]">
+        <div className="flex items-center justify-between border-b border-solid border-white/10 py-3">
+          <Link
+            href="/"
+            className="flex items-center gap-2 sm:gap-3 text-white hover:text-[#04D522] transition-colors"
+          >
+            <div className="size-5 sm:size-6 text-[#04D522]">
               <svg
                 fill="none"
                 viewBox="0 0 48 48"
@@ -42,7 +45,7 @@ export default function Header() {
                 />
               </svg>
             </div>
-            <h2 className="text-lg sm:text-xl font-bold leading-tight tracking-[-0.015em]">
+            <h2 className="text-lg sm:text-xl font-bold leading-tight tracking-[-0.015em] text-white">
               Khomarys
             </h2>
           </Link>
@@ -52,8 +55,8 @@ export default function Header() {
                 key={link.href}
                 className={`text-sm font-medium leading-normal transition-colors ${
                   isActive(link.href)
-                    ? "text-[#8bc34b] font-bold"
-                    : "text-gray-700 hover:text-[#8bc34b]"
+                    ? "text-[#04D522] font-bold"
+                    : "text-white hover:text-[#04D522]"
                 }`}
                 href={link.href}
               >
@@ -62,12 +65,12 @@ export default function Header() {
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <button className="hidden sm:flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 sm:h-10 px-3 sm:px-4 bg-[#8bc34b] text-[#2C2C2C] text-xs sm:text-sm font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90 transition-colors">
+            <button className="hidden sm:flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 sm:h-10 px-3 sm:px-4 bg-[#04D522] text-[#000922] text-xs sm:text-sm font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90 transition-colors">
               <span className="truncate">Get Free Quote</span>
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 sm:h-10 bg-gray-200 text-gray-700 px-2.5 hover:bg-gray-300 transition-colors"
+              className="md:hidden flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 sm:h-10 bg-[#04D522] text-[#000922] px-2.5 hover:bg-opacity-90 transition-colors"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? (
@@ -82,7 +85,7 @@ export default function Header() {
 
       {/* Mobile Menu */}
       <div
-        className={`md:hidden bg-white border-b border-gray-200 shadow-lg overflow-hidden transition-all duration-300 ease-in-out ${
+        className={`md:hidden bg-[#000922] border-b border-white/10 shadow-lg overflow-hidden transition-all duration-300 ease-in-out ${
           mobileMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
@@ -91,11 +94,11 @@ export default function Header() {
             <Link
               key={link.href}
               className={`text-sm font-medium leading-normal py-2 transition-colors ${
-                index < navLinks.length - 1 ? "border-b border-gray-100" : ""
+                index < navLinks.length - 1 ? "border-b border-white/10" : ""
               } ${
                 isActive(link.href)
-                  ? "text-[#8bc34b] font-bold"
-                  : "text-gray-700 hover:text-[#8bc34b]"
+                  ? "text-[#04D522] font-bold"
+                  : "text-white hover:text-[#04D522]"
               }`}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
@@ -103,7 +106,7 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
-          <button className="w-full mt-3 flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#8bc34b] text-[#2C2C2C] text-sm font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90 transition-colors">
+          <button className="w-full mt-3 flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#04D522] text-[#000922] text-sm font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90 transition-colors">
             <span className="truncate">Get Free Quote</span>
           </button>
         </nav>
