@@ -748,13 +748,13 @@ const ContactPage = () => {
               className="flex h-14 w-full items-center justify-center rounded-xl bg-[#000922] px-8 text-lg font-semibold text-white transition hover:bg-black md:w-auto"
               href="tel:+265999673627"
             >
-              <a
-                className="flex h-14 w-full items-center justify-center rounded-xl border-2 border-[#000922] px-8 text-lg font-semibold text-[#000922] transition hover:bg-[#000922] hover:text-white md:w-auto"
-                href="mailto:info@khomarys.com?subject=Schedule Consultation Request&body=Hello,%0D%0A%0D%0AI would like to schedule a consultation for security solutions.%0D%0A%0D%0APlease contact me at your earliest convenience.%0D%0A%0D%0AThank you."
-              >
-                <CalendarCheck className="mr-2 size-6" aria-hidden />
-                Schedule Online
-              </a>
+              <Phone className="mr-2 size-6" aria-hidden />
+              Call Now: +265 999 67 36 27
+            </a>
+            <a
+              className="flex h-14 w-full items-center justify-center rounded-xl border-2 border-[#000922] px-8 text-lg font-semibold text-[#000922] transition hover:bg-[#000922] hover:text-white md:w-auto"
+              href="mailto:info@khomarys.com?subject=Schedule Consultation Request&body=Hello,%0D%0A%0D%0AI would like to schedule a consultation for security solutions.%0D%0A%0D%0APlease contact me at your earliest convenience.%0D%0A%0D%0AThank you."
+            >
               <CalendarCheck className="mr-2 size-6" aria-hidden />
               Schedule Online
             </a>
