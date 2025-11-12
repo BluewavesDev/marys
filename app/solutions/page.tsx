@@ -61,7 +61,7 @@ const accessControlItems = [
     title: "Keypads & RFID",
     description:
       "Standalone or networked keypads with RFID and biometric compatibility for layered security.",
-    src: "https://lh3.googleusercontent.com/aida-public/AB6AXuDzSt-DcuSOHttkaCkK0W2TnWC_vUxVKoqL5VCluIm-YR08vLcoGsKfpBQ7sY21i5WLdAK2iP4WbAmFRDqaeFjWvQiXhyI108FdA1NMwO3HNkyVtugAKGEXAvVKZWR_dS3GqTAJpOwNuz780oFKhM5lLVGrRN0nJU95HurmlgRH3RGh2VfnjNItuaFe2vbofdp3vgM1GT51-gHmfI5JUp_J45Hmd4lGo4960iOrnann-OhRdcy2glbcbljm4PBpHid_eon9lXHjHz5x",
+    src: "/hand.png",
     alt: "A person entering a code on a digital keypad.",
   },
 ];
