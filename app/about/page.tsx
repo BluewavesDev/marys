@@ -21,7 +21,7 @@ import { useEffect, useRef } from "react";
 gsap.registerPlugin(ScrollTrigger);
 
 const heroBackground =
-  'linear-gradient(rgba(0, 9, 34, 0.6), rgba(0, 9, 34, 0.8)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDF9CsQarW0ipgl8mvxennmP0n3efJL-YFHtDupLhu9R1TkGt3H42vrsVbBI9tURCPVPOWQFTwtKJzZuO7Kuiem7XFk7jo-g7ox3yi1x6EM3Leq0b_31AyvU25Hqk74j_UyrY5RiEBYRdsQ63kGJVTSRgbZwoz87n1IVEVbpVzakPzuzA8CnJ9qay2zkgCyDdEGWEIoBuyAu4v4Tz0iu75ZIJhrM8YBkQ1aDxidQAG0DOLiSkv0ObAGLU6PZiQyCUGySBEetXLQ12XO")';
+  'linear-gradient(rgba(0, 9, 34, 0.6), rgba(0, 9, 34, 0.8)), url("/group.png")';
 
 const coreValues: Array<{
   title: string;
@@ -220,7 +220,12 @@ const AboutPage = () => {
       <section className="px-4 py-12 sm:py-16 lg:py-24">
         <div
           className="mx-auto flex min-h-[380px] w-full max-w-6xl flex-col items-center justify-center gap-5 sm:gap-6 rounded-3xl px-5 py-10 text-center sm:min-h-[420px] sm:px-8 sm:py-12 lg:min-h-[520px] lg:px-10 lg:py-16"
-          style={{ backgroundImage: heroBackground }}
+          style={{
+            backgroundImage: heroBackground,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+          }}
           aria-label="A photo of the Khomarys Security Systems team of technicians standing proudly in front of a modern building in Malawi."
         >
           <div className="flex max-w-3xl flex-col gap-3 sm:gap-4 text-white">
@@ -265,7 +270,7 @@ const AboutPage = () => {
               </p>
             </div>
           </div>
-          <div className="story-image rounded-3xl bg-gray-100 p-1 shadow-xl">
+          <div className="story-image rounded-3xl bg-transparent p-1 ">
             <div
               className="relative w-full overflow-hidden rounded-[26px]"
               style={{ aspectRatio: "4 / 3" }}
@@ -275,7 +280,7 @@ const AboutPage = () => {
                 className="object-cover"
                 fill
                 sizes="(min-width: 1024px) 40vw, (min-width: 640px) 80vw, 100vw"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUPO6xkMYNKS9uKWrMF35xTg-ShvGniCKY6eNN3NMviBu-kovyWgMwSWYutjtWi1s-FWjXcIGqXsxQ0iI0d9Er-7c4sCEesoQzgcigjydGjQl2icF3kZ0V09YE-Ff5EYNSFge1UTLuhZ7wmU_NM_N7-ALQuuj-FFmz5SHQjNUqsyOiW-qbHRH0k5f8oWRGqxLMqKD8eki7g7jN0uu-jZLnaj_NYuhRyMSCuRigwWkz4aL2_-C0gPPeW3UF6ghrDA2ZvlcAyOmvIA3e"
+                src="/work.png"
                 priority
               />
             </div>

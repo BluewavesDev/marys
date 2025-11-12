@@ -118,7 +118,7 @@ const SolutionsPage = () => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Hero animations
+      // Hero animations  Keypads & RFID
       gsap.from(".hero-title", {
         opacity: 0,
         y: 50,

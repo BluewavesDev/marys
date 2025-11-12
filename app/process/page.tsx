@@ -1,5 +1,7 @@
 "use client";
 
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   AlarmClock,
   BookOpenCheck,
@@ -18,16 +20,13 @@ import {
   Wifi,
   Wrench,
 } from "lucide-react";
-import type { Metadata } from "next";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const heroBackground =
-  'linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.55)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBzp12y8LOA8ujSY8OlRQUhdattcm_EvBqXe-U_8a6OKy61tMk1cwWISh6C4hxxtMx0YP8Klo6fAGmIUgXI3WnIGe5QfrghnvYySyvgM09--AdRxqII_H6z-DT7kYCCLhu8nPuyjzjTk9ZkDYGUxjrThTFMgnrKZCQ2PRexssIgfCeuSbhZGRAUlTek3Hm4PJbFBpXUs7OF5g6rrEHIi-Z5aRNeZIV5_4xZy4X_u9loK67AQV_DjgKGNhZjhW4nLbCSp3ERAYcpuc_y")';
+  'linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.55)), url("/instal.png")';
 
 const stages = [
   {
@@ -295,7 +294,12 @@ const ProcessPage = () => {
       <section className="px-4 py-12 sm:py-16 lg:py-24">
         <div
           className="mx-auto flex min-h-[380px] w-full max-w-6xl flex-col items-center justify-center gap-5 sm:gap-6 rounded-3xl px-5 py-10 text-center text-white sm:min-h-[420px] sm:px-8 sm:py-12 lg:min-h-[520px] lg:px-10"
-          style={{ backgroundImage: heroBackground }}
+          style={{
+            backgroundImage: heroBackground,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+          }}
           aria-label="A professional technician carefully installing an automated gate system."
         >
           <div className="flex max-w-3xl flex-col gap-3 sm:gap-4">
@@ -503,6 +507,3 @@ const ProcessPage = () => {
 };
 
 export default ProcessPage;
-
-
-

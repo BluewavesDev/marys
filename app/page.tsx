@@ -13,8 +13,10 @@ import {
   Shield,
   Store,
   Video,
+  X,
 } from "lucide-react";
-import { useEffect, useRef } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,6 +25,46 @@ export default function HomePage() {
   const featuresRef = useRef(null);
   const statsRef = useRef(null);
   const solutionsRef = useRef(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    whatsapp: "",
+  });
+
+  const handleOpenModal = () => setIsModalOpen(true);
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setFormData({ fullName: "", email: "", whatsapp: "" });
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    // Create email subject and body
+    const subject = encodeURIComponent(
+      "Free Consultation Request from " + formData.fullName
+    );
+    const body = encodeURIComponent(
+      `Full Name: ${formData.fullName}\n` +
+        `Email: ${formData.email}\n` +
+        `WhatsApp Number: ${formData.whatsapp}\n\n` +
+        `I would like to schedule a free consultation for security solutions.`
+    );
+
+    // Open default email client
+    window.location.href = `mailto:info@khomarys.com?subject=${subject}&body=${body}`;
+
+    // Close modal after brief delay
+    setTimeout(() => {
+      handleCloseModal();
+    }, 500);
+  };
 
   useEffect(() => {
     // Hero animation
@@ -138,9 +180,9 @@ export default function HomePage() {
               </h2>
             </div>
             <div className="hero-buttons flex w-full max-w-xl flex-col gap-3 sm:flex-row sm:justify-center">
-              <button className="inline-flex w-full sm:w-auto min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-11 sm:h-12 px-4 sm:px-5 bg-[#04D522] text-[#000922] text-sm sm:text-base font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90 transition-colors">
+              {/* <button className="inline-flex w-full sm:w-auto min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-11 sm:h-12 px-4 sm:px-5 bg-[#04D522] text-[#000922] text-sm sm:text-base font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90 transition-colors">
                 <span className="truncate">Get Free Quote</span>
-              </button>
+              </button> */}
               <button className="inline-flex w-full sm:w-auto min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-11 sm:h-12 px-4 sm:px-5 bg-transparent border-2 border-white text-white text-sm sm:text-base font-bold leading-normal tracking-[0.015em] hover:bg-gray-100 hover:text-[#000922] transition-colors">
                 <span className="truncate">View Our Solutions</span>
               </button>
@@ -344,8 +386,8 @@ export default function HomePage() {
 
       {/* Why Choose Us Section */}
       <section className="py-10 sm:py-16 lg:py-20 xl:py-24 bg-[#000922] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 sm:gap-10 lg:gap-12 items-start">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex mx-auto">
             <div className="lg:col-span-2">
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">
                 Why Choose Khomarys Security Systems?
@@ -398,11 +440,13 @@ export default function HomePage() {
               </ul>
             </div>
 
-            <div className="bg-[#191e14] p-5 sm:p-6 lg:p-7 rounded-xl shadow-lg border border-gray-700">
-              <img
+            {/* <div className="bg-[#191e14] p-5 sm:p-6 lg:p-7 rounded-xl shadow-lg border border-gray-700">
+              <Image
                 alt="A person using a smartphone to unlock a gate, demonstrating contactless access control."
                 className="rounded-lg mb-4 w-full h-40 sm:h-48 object-cover"
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQFV0Tc0lV84WiSayTgAQVK11OVnijTHLHb2w9prA6Lt5OdwB2ID6ySK6PtzSRYOub26fkY6fo1F46FMMR4PoMtRPFSq2p3UJeiR-zXYQE-kmyUxMILwxyEK-aJvw515yRzeUen7Kb72UAecLnyx-zlLVgOPc1yJsz1n12wkLpR_aCFCaDL5ONR73Nop0ee0QIQirEQ5T5y951BP_yn-Q8EpJms5GyH9mroxe716N6gpv7Devjugr1aYvV7Zd-WQLQ-sl6EX9lKCsa"
+                width={600}
+                height={400}
               />
               <h3 className="text-lg sm:text-xl font-bold text-white">
                 Contact-Less Gate Access
@@ -414,7 +458,7 @@ export default function HomePage() {
               <button className="mt-4 w-full inline-flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#04D522] text-[#000922] text-xs sm:text-sm font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90 transition-colors">
                 <span className="truncate">Discover More</span>
               </button>
-            </div>
+            </div> */}
           </div>
         </div>
       </section>
@@ -431,16 +475,124 @@ export default function HomePage() {
               protection solutions tailored for your property.
             </p>
             <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
-              <button className="inline-flex w-full sm:w-auto min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-11 sm:h-12 px-4 sm:px-5 bg-[#000922] text-white text-sm sm:text-base font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90 transition-colors">
+              <button
+                onClick={handleOpenModal}
+                className="inline-flex w-full sm:w-auto min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-11 sm:h-12 px-4 sm:px-5 bg-[#000922] text-white text-sm sm:text-base font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90 transition-colors"
+              >
                 <span className="truncate">Schedule Free Consultation</span>
               </button>
-              <button className="inline-flex w-full sm:w-auto min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-11 sm:h-12 px-4 sm:px-5 bg-transparent border-2 border-[#000922] text-[#000922] text-sm sm:text-base font-bold leading-normal tracking-[0.015em] hover:bg-[#000922] hover:text-white transition-colors">
+              <Link
+                href="/contact"
+                className="inline-flex w-full sm:w-auto min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-11 sm:h-12 px-4 sm:px-5 bg-transparent border-2 border-[#000922] text-[#000922] text-sm sm:text-base font-bold leading-normal tracking-[0.015em] hover:bg-[#000922] hover:text-white transition-colors"
+              >
                 <span className="truncate">Contact Us</span>
-              </button>
+              </Link>
             </div>
           </div>
         </div>
       </section>
+
+      {/* Consultation Modal */}
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="relative w-full max-w-md bg-white rounded-2xl shadow-2xl animate-in fade-in zoom-in duration-200">
+            {/* Close Button */}
+            <button
+              onClick={handleCloseModal}
+              className="absolute top-4 right-4 p-2 rounded-full hover:bg-gray-100 transition-colors"
+              aria-label="Close modal"
+            >
+              <X className="w-5 h-5 text-gray-600" />
+            </button>
+
+            {/* Modal Content */}
+            <div className="p-6 sm:p-8">
+              <h3 className="text-2xl font-bold text-[#000922] mb-2">
+                Schedule Free Consultation
+              </h3>
+              <p className="text-sm text-gray-600 mb-6">
+                Fill in your details and we&apos;ll get back to you within 24
+                hours.
+              </p>
+
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <label
+                    htmlFor="fullName"
+                    className="block text-sm font-medium text-[#000922] mb-2"
+                  >
+                    Full Name <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    value={formData.fullName}
+                    onChange={handleInputChange}
+                    required
+                    className="w-full h-12 px-4 rounded-lg border border-gray-300 bg-white text-[#000922] focus:outline-none focus:ring-2 focus:ring-[#04D522] focus:border-transparent transition-all"
+                    placeholder="John Doe"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-medium text-[#000922] mb-2"
+                  >
+                    Email Address <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    required
+                    className="w-full h-12 px-4 rounded-lg border border-gray-300 bg-white text-[#000922] focus:outline-none focus:ring-2 focus:ring-[#04D522] focus:border-transparent transition-all"
+                    placeholder="john@example.com"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="whatsapp"
+                    className="block text-sm font-medium text-[#000922] mb-2"
+                  >
+                    WhatsApp Number <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="whatsapp"
+                    name="whatsapp"
+                    value={formData.whatsapp}
+                    onChange={handleInputChange}
+                    required
+                    className="w-full h-12 px-4 rounded-lg border border-gray-300 bg-white text-[#000922] focus:outline-none focus:ring-2 focus:ring-[#04D522] focus:border-transparent transition-all"
+                    placeholder="+265 999 123 456"
+                  />
+                </div>
+
+                <div className="pt-4 flex flex-col sm:flex-row gap-3">
+                  <button
+                    type="submit"
+                    className="flex-1 h-12 rounded-lg bg-[#04D522] text-[#000922] font-bold hover:bg-opacity-90 transition-colors"
+                  >
+                    Send Request
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCloseModal}
+                    className="flex-1 h-12 rounded-lg border-2 border-gray-300 text-gray-700 font-bold hover:bg-gray-50 transition-colors"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

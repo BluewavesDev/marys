@@ -1,5 +1,7 @@
 "use client";
 
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   AlertTriangle,
   ArrowRight,
@@ -18,21 +20,17 @@ import {
   MapPin,
   Megaphone,
   Phone,
-  PhoneCall,
   ShieldCheck,
   Timer,
   UsersRound,
   Zap,
 } from "lucide-react";
-import type { Metadata } from "next";
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, useRef, useState } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const heroBackground =
-  'linear-gradient(rgba(0, 9, 34, 0.6), rgba(0, 9, 34, 0.8)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCpBBUKATE01tagBeh8O6BTL16IAOStXXvN1Ij_o5am_qgGGMPiw31LvQsV3tWkbe5gpmOPK-rMIKdBTjvC9G9JTFqFnvCX9cOQ14CHLxPu3xlWq8JPAMUrCBS-us7XDUk2BFHNmfUzyZsIVy4g4hHZwOYiNc_heXeM3ORdrlM8ZVa2i6Hg1006HPDgAyS2bY9yTwUK6ermIdE5YRP4z3NX9hbzinhBWCv5XUkOyIhc4gtVAa1cBCDA5JZktzoR6ichdxVFI3AsSALB")';
+  'linear-gradient(rgba(0, 9, 34, 0.6), rgba(0, 9, 34, 0.8)), url("/house.png")';
 
 const contactDetails = [
   {
@@ -161,6 +159,75 @@ const sectorsServed = [
 
 const ContactPage = () => {
   const mainRef = useRef(null);
+  const [formData, setFormData] = useState({
+    fullName: "",
+    phone: "",
+    email: "",
+    location: "Lilongwe",
+    propertyType: "Residential",
+    services: [] as string[],
+    message: "",
+    contactMethod: "call",
+  });
+
+  const handleInputChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { value, checked } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      services: checked
+        ? [...prev.services, value]
+        : prev.services.filter((s) => s !== value),
+    }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    // Create email subject and body
+    const subject = encodeURIComponent(
+      `Free Consultation Request from ${formData.fullName}`
+    );
+    const body = encodeURIComponent(
+      `Contact Information:\n` +
+        `Full Name: ${formData.fullName}\n` +
+        `Phone: ${formData.phone}\n` +
+        `Email: ${formData.email}\n\n` +
+        `Property Details:\n` +
+        `Location: ${formData.location}\n` +
+        `Property Type: ${formData.propertyType}\n\n` +
+        `Services Interested In: ${
+          formData.services.join(", ") || "Not specified"
+        }\n\n` +
+        `Message:\n${formData.message}\n\n` +
+        `Preferred Contact Method: ${formData.contactMethod}`
+    );
+
+    // Open default email client
+    window.location.href = `mailto:info@khomarys.com?subject=${subject}&body=${body}`;
+
+    // Optional: Reset form after submission
+    setTimeout(() => {
+      setFormData({
+        fullName: "",
+        phone: "",
+        email: "",
+        location: "Lilongwe",
+        propertyType: "Residential",
+        services: [],
+        message: "",
+        contactMethod: "call",
+      });
+    }, 1000);
+  };
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -277,7 +344,12 @@ const ContactPage = () => {
       <section className="px-4 py-12 sm:py-16 lg:py-24">
         <div
           className="mx-auto flex min-h-[400px] w-full max-w-6xl flex-col items-center justify-center gap-5 sm:gap-6 rounded-3xl px-5 py-10 text-center sm:min-h-[480px] sm:px-8 sm:py-12 lg:px-10"
-          style={{ backgroundImage: heroBackground }}
+          style={{
+            backgroundImage: heroBackground,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+          }}
           aria-label="A modern, secure Malawian property with an automated gate."
         >
           <div className="flex max-w-3xl flex-col gap-3 sm:gap-4 text-white">
@@ -295,7 +367,7 @@ const ContactPage = () => {
       <section className="px-4 pb-12 sm:pb-16 lg:pb-24">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <form className="contact-form space-y-6" noValidate>
+            <form className="contact-form space-y-6" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 <label className="flex flex-col">
                   <span className="pb-2 text-base font-medium text-[#000922]">
@@ -307,6 +379,9 @@ const ContactPage = () => {
                     name="fullName"
                     type="text"
                     autoComplete="name"
+                    value={formData.fullName}
+                    onChange={handleInputChange}
+                    required
                   />
                 </label>
                 <label className="flex flex-col">
@@ -319,6 +394,9 @@ const ContactPage = () => {
                     name="phone"
                     type="tel"
                     autoComplete="tel"
+                    value={formData.phone}
+                    onChange={handleInputChange}
+                    required
                   />
                 </label>
               </div>
@@ -332,6 +410,9 @@ const ContactPage = () => {
                   name="email"
                   type="email"
                   autoComplete="email"
+                  value={formData.email}
+                  onChange={handleInputChange}
+                  required
                 />
               </label>
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -342,6 +423,8 @@ const ContactPage = () => {
                   <select
                     className="h-12 rounded-xl border border-gray-300 bg-gray-100 px-4 text-base text-[#000922] shadow-sm transition focus:border-[#04D522] focus:outline-none focus:ring-2 focus:ring-[#04D522]/40"
                     name="location"
+                    value={formData.location}
+                    onChange={handleInputChange}
                   >
                     <option value="Lilongwe">Lilongwe</option>
                     <option value="Blantyre">Blantyre</option>
@@ -357,6 +440,8 @@ const ContactPage = () => {
                   <select
                     className="h-12 rounded-xl border border-gray-300 bg-gray-100 px-4 text-base text-[#000922] shadow-sm transition focus:border-[#04D522] focus:outline-none focus:ring-2 focus:ring-[#04D522]/40"
                     name="propertyType"
+                    value={formData.propertyType}
+                    onChange={handleInputChange}
                   >
                     <option value="Residential">Residential</option>
                     <option value="Commercial">Commercial</option>
@@ -386,6 +471,8 @@ const ContactPage = () => {
                         type="checkbox"
                         name="services"
                         value={label}
+                        checked={formData.services.includes(label)}
+                        onChange={handleCheckboxChange}
                       />
                       <span>{label}</span>
                     </label>
@@ -400,6 +487,8 @@ const ContactPage = () => {
                   className="h-32 rounded-xl border border-gray-300 bg-gray-100 p-4 text-base text-[#000922] shadow-sm transition focus:border-[#04D522] focus:outline-none focus:ring-2 focus:ring-[#04D522]/40"
                   placeholder="Tell us more about your security needs..."
                   name="message"
+                  value={formData.message}
+                  onChange={handleInputChange}
                 />
               </label>
               <div>
@@ -421,6 +510,8 @@ const ContactPage = () => {
                         type="radio"
                         name="contactMethod"
                         value={value}
+                        checked={formData.contactMethod === value}
+                        onChange={handleInputChange}
                       />
                       <span>{label}</span>
                     </label>
@@ -482,19 +573,46 @@ const ContactPage = () => {
                 Quick Links
               </h3>
               <div className="space-y-3">
-                {quickActions.map(({ label, Icon, href }) => (
-                  <a
-                    key={label}
-                    className="quick-action group flex items-center gap-3 text-sm font-medium text-[#000922]/80 transition hover:text-[#04D522]"
-                    href={href}
-                  >
-                    <Icon
-                      className="size-5 text-[#04D522] transition group-hover:translate-x-0.5"
-                      aria-hidden
-                    />
-                    {label}
-                  </a>
-                ))}
+                <a
+                  className="quick-action group flex items-center gap-3 text-sm font-medium text-[#000922]/80 transition hover:text-[#04D522] cursor-pointer"
+                  href="mailto:info@khomarys.com?subject=Schedule Installation Request"
+                >
+                  <CalendarCheck
+                    className="size-5 text-[#04D522] transition group-hover:translate-x-0.5"
+                    aria-hidden
+                  />
+                  Schedule Installation
+                </a>
+                <a
+                  className="quick-action group flex items-center gap-3 text-sm font-medium text-[#000922]/80 transition hover:text-[#04D522] cursor-pointer"
+                  href="mailto:info@khomarys.com?subject=Maintenance Request"
+                >
+                  <ShieldCheck
+                    className="size-5 text-[#04D522] transition group-hover:translate-x-0.5"
+                    aria-hidden
+                  />
+                  Request Maintenance
+                </a>
+                <a
+                  className="quick-action group flex items-center gap-3 text-sm font-medium text-[#000922]/80 transition hover:text-[#04D522] cursor-pointer"
+                  href="tel:+265999673627"
+                >
+                  <AlertTriangle
+                    className="size-5 text-[#04D522] transition group-hover:translate-x-0.5"
+                    aria-hidden
+                  />
+                  Emergency Support
+                </a>
+                <a
+                  className="quick-action group flex items-center gap-3 text-sm font-medium text-[#000922]/80 transition hover:text-[#04D522] cursor-pointer"
+                  href="mailto:info@khomarys.com?subject=Partnership Inquiry"
+                >
+                  <Handshake
+                    className="size-5 text-[#04D522] transition group-hover:translate-x-0.5"
+                    aria-hidden
+                  />
+                  Partnership Inquiries
+                </a>
               </div>
             </div>
           </div>
@@ -515,7 +633,10 @@ const ContactPage = () => {
           </div>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {partnershipHighlights.map(({ title, description, Icon }) => (
-              <div key={title} className="partner-benefit flex items-start gap-4">
+              <div
+                key={title}
+                className="partner-benefit flex items-start gap-4"
+              >
                 <div className="flex size-12 items-center justify-center rounded-xl bg-[#04D522]/20 text-[#04D522]">
                   <Icon className="size-6" aria-hidden />
                 </div>
@@ -529,9 +650,12 @@ const ContactPage = () => {
             ))}
           </div>
           <div className="text-center">
-            <button className="mx-auto flex h-12 items-center justify-center rounded-xl bg-[#04D522] px-6 text-base font-semibold text-[#000922] transition hover:opacity-90">
+            <a
+              href="mailto:info@khomarys.com?subject=Partnership Opportunity Inquiry&body=Hello Khomarys Security Systems,%0D%0A%0D%0AI am interested in exploring partnership opportunities with your company.%0D%0A%0D%0APlease contact me to discuss further.%0D%0A%0D%0AThank you."
+              className="mx-auto flex h-12 items-center justify-center rounded-xl bg-[#04D522] px-6 text-base font-semibold text-[#000922] transition hover:opacity-90 cursor-pointer"
+            >
               Explore Partnership Opportunities
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -624,13 +748,13 @@ const ContactPage = () => {
               className="flex h-14 w-full items-center justify-center rounded-xl bg-[#000922] px-8 text-lg font-semibold text-white transition hover:bg-black md:w-auto"
               href="tel:+265999673627"
             >
-              <PhoneCall className="mr-2 size-6" aria-hidden />
-              Call Now: +265 999 67 36 27
-            </a>
-            <a
-              className="flex h-14 w-full items-center justify-center rounded-xl border-2 border-[#000922] px-8 text-lg font-semibold text-[#000922] transition hover:bg-[#000922] hover:text-white md:w-auto"
-              href="#"
-            >
+              <a
+                className="flex h-14 w-full items-center justify-center rounded-xl border-2 border-[#000922] px-8 text-lg font-semibold text-[#000922] transition hover:bg-[#000922] hover:text-white md:w-auto"
+                href="mailto:info@khomarys.com?subject=Schedule Consultation Request&body=Hello,%0D%0A%0D%0AI would like to schedule a consultation for security solutions.%0D%0A%0D%0APlease contact me at your earliest convenience.%0D%0A%0D%0AThank you."
+              >
+                <CalendarCheck className="mr-2 size-6" aria-hidden />
+                Schedule Online
+              </a>
               <CalendarCheck className="mr-2 size-6" aria-hidden />
               Schedule Online
             </a>
@@ -642,6 +766,3 @@ const ContactPage = () => {
 };
 
 export default ContactPage;
-
-
-

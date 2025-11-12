@@ -67,38 +67,7 @@ const solutionsData: Record<string, Solution> = {
           "Remote controls, keypads, or smartphone integration for convenient access.",
       },
     ],
-    features: [
-      {
-        category: "Sliding Gate Motors",
-        items: [
-          "Drive 500 series: Ideal for residential properties with gates up to 500kg",
-          "Drive 1000 series: Heavy-duty solution for commercial and industrial gates up to 1000kg",
-          "Weather-resistant designs suitable for Malawi's climate",
-          "Energy-efficient operation with battery backup compatibility",
-          "Smooth, quiet operation with adjustable speed settings",
-        ],
-      },
-      {
-        category: "Swing Gate Motors",
-        items: [
-          "Single and double swing gate automation",
-          "Suitable for various gate sizes and weights",
-          "Obstacle detection safety features",
-          "Solar power compatible options",
-          "Underground and articulated arm models available",
-        ],
-      },
-      {
-        category: "Professional Installation",
-        items: [
-          "Expert installation and commissioning",
-          "Integration with access control systems",
-          "Remote operation capability",
-          "Manual override during power outages",
-          "Warranty and maintenance packages",
-        ],
-      },
-    ],
+    features: [],
     applications: [
       "Residential homes and villas",
       "Gated communities and estates",
@@ -142,40 +111,7 @@ const solutionsData: Record<string, Solution> = {
           "Issue temporary codes or cards for guests, contractors, and deliveries.",
       },
     ],
-    features: [
-      {
-        category: "Remote Controls (Transmitters)",
-        items: [
-          "Multi-channel remote controls",
-          "Long-range transmission (up to 100 meters)",
-          "Rolling code technology for enhanced security",
-          "Compatible with all our gate automation systems",
-          "Programmable for multiple gates and barriers",
-        ],
-      },
-      {
-        category: "Receivers",
-        items: [
-          "Universal compatibility with multiple transmitter brands",
-          "Easy programming and memory management",
-          "Multiple-channel receivers for complex installations",
-          "Interference-resistant technology",
-          "Weather-proof housing for outdoor installation",
-        ],
-      },
-      {
-        category: "Keypads & Access Control Boards",
-        items: [
-          "Standalone keypads with user code management",
-          "Weather-resistant designs with backlit keys",
-          "Capacity for multiple user codes (up to 1000 users)",
-          "Audit trail and time-stamped access logs",
-          "Integrated access control boards for centralized management",
-          "Compatibility with RFID cards and biometric readers",
-          "Network-enabled systems for remote monitoring",
-        ],
-      },
-    ],
+    features: [],
     applications: [
       "Residential properties",
       "Office buildings",
@@ -219,32 +155,7 @@ const solutionsData: Record<string, Solution> = {
           "Connect multiple cameras for comprehensive property coverage.",
       },
     ],
-    features: [
-      {
-        category: "Audio Intercom Units",
-        items: [
-          "Two-way audio communication systems",
-          "Multiple station configurations",
-          "Hands-free operation",
-          "Door release integration",
-          "Clear audio quality even in noisy environments",
-          "Surface and flush mount options",
-        ],
-      },
-      {
-        category: "Video Intercom Units",
-        items: [
-          "HD video and audio communication",
-          "Night vision capability for 24/7 operation",
-          'Touch screen indoor monitors (7" to 10" displays)',
-          "Recording and snapshot capabilities",
-          "Multiple camera support for large properties",
-          "Smartphone app integration for remote access",
-          "Weather-proof outdoor stations",
-          "Vandal-resistant designs",
-        ],
-      },
-    ],
+    features: [],
     applications: [
       "Residential homes and estates",
       "Apartment complexes and gated communities",
@@ -288,44 +199,7 @@ const solutionsData: Record<string, Solution> = {
           "Spare parts and replacements readily available in Malawi.",
       },
     ],
-    features: [
-      {
-        category: "Safety Beams",
-        items: [
-          "Photoelectric safety sensors",
-          "Anti-collision protection for automated gates",
-          "Indoor and outdoor models",
-          "Adjustable detection range (up to 30 meters)",
-          "Pet immune options available",
-          "Weather-proof and tamper-proof designs",
-        ],
-      },
-      {
-        category: "Battery Backup Units",
-        items: [
-          "Uninterruptible power supply (UPS) systems",
-          "Deep cycle batteries for extended runtime",
-          "Automatic charging and switchover",
-          "Maintains gate and security system operation during power cuts",
-          "Battery health monitoring",
-          "Multiple capacity options (4 to 12 hours backup)",
-          "Essential for Malawi's power infrastructure challenges",
-          "Compatible with solar power systems",
-        ],
-      },
-      {
-        category: "Additional Accessories",
-        items: [
-          "Photocells and loop detectors",
-          "Warning lights and sirens",
-          "Magnetic locks and electric strikes",
-          "Emergency stop buttons",
-          "Gate wheels and track systems",
-          "Mounting brackets and hardware",
-          "Cabling and conduit systems",
-        ],
-      },
-    ],
+    features: [],
     applications: [
       "Complement any gate automation system",
       "Enhance access control installations",
@@ -402,11 +276,11 @@ export default function SolutionDetailPage({
   return (
     <main ref={mainRef} className="flex flex-col bg-gray-100">
       {/* Back Navigation */}
-      <section className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <section className="bg-linear-to-br from-[#000922] to-[#001a3d]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 ">
           <Link
             href="/solutions"
-            className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-[#04D522] transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-medium text-gray-100 hover:text-[#04D522] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to All Solutions
@@ -414,7 +288,7 @@ export default function SolutionDetailPage({
         </div>
       </section>
 
-      {/* Hero Section */}
+      {/* Hero Section Features & Specifications*/}
       <section className="bg-gradient-to-br from-[#000922] to-[#001a3d] text-white py-12 sm:py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
@@ -483,7 +357,7 @@ export default function SolutionDetailPage({
       </section>
 
       {/* Features Section */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-white">
+      {/* <section className="py-12 sm:py-16 lg:py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-bold text-[#000922] mb-10">
             Features & Specifications
@@ -512,7 +386,7 @@ export default function SolutionDetailPage({
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Applications Section */}
       <section className="py-12 sm:py-16 lg:py-20 bg-gray-100">
